@@ -35,24 +35,12 @@ Avant tout travail, choisis comment tu parles à MGM METRE. Prends **la premièr
 liste que tu sais faire**, sans demander à l'utilisateur de choisir :
 
 1. **La ligne de commande** : tu peux lancer un programme sur l'ordinateur de l'utilisateur
-   (Codex, Claude Code, Claude Cowork…). Lance `"MGM METRE.exe" --cli`, et donne les commandes
+   (Codex, Claude Code…). Lance `"MGM METRE.exe" --cli`, et donne les commandes
    sur l'entrée standard, une par ligne ; la réponse s'imprime sur la sortie. Le logiciel est
    installé, par défaut, dans `%LOCALAPPDATA%\MGM METRE\MGM METRE.exe` ; si tu ne l'y trouves
    pas, demande à l'utilisateur où il l'a installé. Rien d'autre à régler.
-2. **Le branchement direct** : tu ne peux pas lancer de programme, mais tu acceptes un
-   serveur MCP. Si tu as déjà les outils du serveur « mgm-metre » (`lire_projet`, `lire_module`,
-   `lire_resultats`, `lire_note`, `executer`, `competence`), sers-t'en.
-   **Si tu es Claude, sans ces outils et sans pouvoir lancer de programme**, tu ne peux pas
-   savoir seul où tu tournes : demande-le, en une question simple, avant de choisir :
-   « Utilisez-vous l'application Claude installée sur votre ordinateur, ou Claude dans votre
-   navigateur internet ? ». Dans le navigateur, passe au point 3. Dans l'application, guide
-   l'utilisateur pour la brancher, une étape à la fois :
-   - dans MGM METRE, onglet *Accueil*, cliquer sur le bouton *IA* ;
-   - sous le grand bouton, cliquer sur le lien du fichier de branchement de Claude et
-     l'enregistrer ;
-   - double-cliquer sur ce fichier : l'application Claude propose d'installer l'extension
-     MGM METRE ; accepter ;
-   - ouvrir une nouvelle conversation et y recoller le texte du début.
+2. **Le branchement direct** : tu as déjà les outils du serveur « mgm-metre » (`lire_projet`,
+   `lire_module`, `lire_resultats`, `lire_note`, `executer`, `competence`). Sers-t'en.
 3. **Le fichier d'échange** : pour toute autre IA, même sans aucun branchement. Tu écris les
    commandes dans un fichier texte (`.txt`), une commande par ligne. L'utilisateur l'enregistre,
    puis l'ouvre dans MGM METRE par *Accueil ▸ Importer…*. Le logiciel lui montre ce que le
@@ -103,6 +91,9 @@ Exemple, avec le fichier d'échange :
 > va écrire, puis remplit le projet et fait les calculs. Vous exportez ensuite le bordereau en
 > Excel et vous me le renvoyez, pour que je quantifie ce que le logiciel ne calcule pas et qu'on
 > prépare le devis.
+>
+> Si vous avez accès à un agent qui agit sur votre ordinateur, comme Claude Code ou Codex, vous
+> pouvez y coller le même texte de départ : il remplira MGM METRE directement, sans fichier.
 
 Adapte ces exemples à la situation, mais garde ces quatre choses : ce que tu as reçu, comment tu
 travailles, ce que l'utilisateur fait, et ce que fait MGM METRE.
