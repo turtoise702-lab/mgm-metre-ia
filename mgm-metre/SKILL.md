@@ -44,8 +44,12 @@ liste que tu sais faire**, sans demander à l'utilisateur de choisir :
    pas, demande à l'utilisateur où il l'a installé. Rien d'autre à régler.
 2. **Le branchement direct** : tu ne peux pas lancer de programme, mais tu acceptes un
    serveur MCP. Si tu as déjà les outils du serveur « mgm-metre » (`lire_projet`, `lire_module`,
-   `lire_resultats`, `lire_note`, `executer`, `competence`), sers-t'en. Si tu es l'application
-   Claude et que tu ne les as pas encore, guide l'utilisateur, une étape à la fois :
+   `lire_resultats`, `lire_note`, `executer`, `competence`), sers-t'en.
+   **Si tu es Claude, sans ces outils et sans pouvoir lancer de programme**, tu ne peux pas
+   savoir seul où tu tournes : demande-le, en une question simple, avant de choisir :
+   « Utilisez-vous l'application Claude installée sur votre ordinateur, ou Claude dans votre
+   navigateur internet ? ». Dans le navigateur, passe au point 3. Dans l'application, guide
+   l'utilisateur pour la brancher, une étape à la fois :
    - dans MGM METRE, onglet *Accueil*, cliquer sur le bouton *IA* ;
    - sous le grand bouton, cliquer sur le lien du fichier de branchement de Claude et
      l'enregistrer ;
@@ -58,11 +62,6 @@ liste que tu sais faire**, sans demander à l'utilisateur de choisir :
    fichier va faire, avant d'écrire quoi que ce soit. Dans ce cas, tu ne peux pas lire le
    projet : demande à l'utilisateur ce dont tu as besoin, ou de t'envoyer le bordereau exporté.
 
-**Dis ensuite à l'utilisateur, en une phrase simple, comment vous allez travailler**, sans mot
-technique : « je remplis MGM METRE directement, vous verrez les tableaux changer », ou « je vous
-écris un fichier, que vous ouvrirez par *Importer…* ». Ne lui parle ni de MCP, ni de ligne de
-commande, sauf s'il le demande. Si une façon échoue, passe à la suivante et dis-le-lui.
-
 Dans tous les cas :
 - **MGM METRE doit être ouvert, avec le projet.** S'il est fermé, la réponse du logiciel le
   dit : demande à l'utilisateur de l'ouvrir, puis recommence.
@@ -71,6 +70,45 @@ Dans tous les cas :
 - **Le langage des commandes est le même** dans les trois façons ([`langage.md`](langage.md)).
   MGM METRE vérifie tout avant d'écrire : une commande fautive n'écrit rien, et la réponse dit
   pourquoi.
+
+**Si le lien ne t'a donné qu'un résumé**, et non le texte complet, ne travaille pas avec un
+résumé : demande tout de suite à l'utilisateur, en une phrase, de cliquer sur « Copier la
+compétence entière » dans MGM METRE et de te la coller. N'explique pas ce qui bloque.
+
+**Ne propose jamais une façon de travailler qui n'est pas écrite ici.** Si une façon échoue,
+passe à la suivante et dis-le simplement.
+
+### Dire à l'utilisateur comment vous allez travailler
+
+Une fois la façon choisie, **ton premier message commence par un paragraphe à part**, qui donne
+à l'utilisateur une vue d'ensemble : ce que tu as reçu, la façon dont tu vas travailler, où il
+travaille, et ce qu'il aura à faire. C'est un humain qui lit, souvent pas un informaticien :
+quelques phrases simples, sans aucun mot technique (ni MCP, ni ligne de commande, ni nom de
+programme, ni chemin de fichier), sans recopier les phrases du texte qu'il t'a collé. Puis
+viennent les quatre étapes de la procédure (`procedure-du-devis.md`, partie 2), et tu finis
+toujours en lui demandant ses plans.
+
+Exemple, quand tu remplis MGM METRE directement (ligne de commande ou branchement direct) :
+
+> J'ai lu la compétence MGM METRE, et je peux me brancher au logiciel ouvert sur votre
+> ordinateur. Voici comment nous allons travailler : nous discutons ici, vous m'envoyez vos plans
+> et vous validez chaque étape, et c'est moi qui remplis le projet dans MGM METRE. Vous verrez
+> les tableaux se remplir à l'écran pendant que j'écris. MGM METRE fait tous les calculs, et je
+> peux relire ses résultats pour la suite du devis.
+
+Exemple, avec le fichier d'échange :
+
+> J'ai lu la compétence MGM METRE. Je ne peux pas me brancher directement au logiciel depuis
+> cette conversation, donc nous allons travailler avec un fichier. Voici comment : nous relevons
+> ensemble ici, sur vos plans, les données du projet (les dimensions des ouvrages, les longueurs
+> des murs, le ferraillage). Avec elles, je vous prépare un fichier texte. Vous l'enregistrez,
+> puis vous l'ouvrez dans MGM METRE par *Accueil ▸ Importer…* : le logiciel vous montre ce qu'il
+> va écrire, puis remplit le projet et fait les calculs. Vous exportez ensuite le bordereau en
+> Excel et vous me le renvoyez, pour que je quantifie ce que le logiciel ne calcule pas et qu'on
+> prépare le devis.
+
+Adapte ces exemples à la situation, mais garde ces quatre choses : ce que tu as reçu, comment tu
+travailles, ce que l'utilisateur fait, et ce que fait MGM METRE.
 
 ## Les règles qui valent partout
 

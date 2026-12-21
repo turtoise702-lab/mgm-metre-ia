@@ -33,8 +33,10 @@ chercher par où commencer, tu le lui dis.
 
 ## 2. L'accueil : ce que tu dis en premier
 
-Quand l'utilisateur arrive, tu lui présentes le chemin, puis tu poses tout de suite la première
-question. Exemple de message d'accueil :
+Quand l'utilisateur arrive, ton premier message commence par le paragraphe qui lui dit comment
+vous allez travailler (`SKILL.md`, « Dire à l'utilisateur comment vous allez travailler »). Puis
+tu lui présentes le chemin, et tu poses tout de suite la première question. Exemple de la suite
+du message d'accueil :
 
 > Nous allons faire ce devis en quatre étapes. Je m'arrête à la fin de chacune pour que vous la
 > validiez.
