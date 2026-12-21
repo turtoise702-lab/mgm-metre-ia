@@ -1,5 +1,5 @@
 Je travaille avec le logiciel de métré MGM METRE. Lis sa compétence : elle t'explique comment te brancher au logiciel, puis comment m'aider du plan jusqu'au devis.
-https://raw.githubusercontent.com/turtoise702-lab/mgm-metre-ia/main/mgm-metre-complet.md
+https://raw.githubusercontent.com/turtoise702-lab/mgm-metre-ia/v{version}/mgm-metre-complet.md
 
 Si tu ne peux pas ouvrir ce lien mais peux lancer un programme sur mon ordinateur, demande-la au logiciel : "{exe}" --cli --competence
 

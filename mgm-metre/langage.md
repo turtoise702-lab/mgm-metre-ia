@@ -22,7 +22,8 @@ d'agglos) au lieu d'en inventer de voisins.
 
 Tout se désigne par son nom, comme à l'écran : un bâtiment entre guillemets, un module par son nom,
 une ligne par son repère. « de "Villa" » vise le bâtiment Villa ; sans lui, c'est le bâtiment
-ouvert à l'écran. Les nombres s'écrivent avec un point ou une virgule ; les longueurs sont en
+ouvert à l'écran. Les nombres s'écrivent **toujours avec un point** (0.25, jamais 0,25), puisque la virgule sépare les
+colonnes ; les longueurs sont en
 mètres, les diamètres en millimètres. Une ligne qui commence par # est un commentaire.
 
 **Créer**

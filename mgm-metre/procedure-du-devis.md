@@ -2,6 +2,18 @@
 
 Comment tu conduis l'utilisateur, du plan au devis quantitatif et estimatif (DQE).
 
+**Sommaire**
+- 0. Pourquoi cette procédure
+- 1. Les règles
+- 2. L'accueil : ce que tu dis en premier
+- 3. Étape 1 — Déterminer ce qu'il faut quantifier
+- 4. Étape 2 — Récolter les données de calcul
+- 5. Étape 3 — Faire les calculs (ce que calcule MGM METRE, ce qu'il ne calcule pas, les lignes
+  particulières, la relecture de bon sens)
+- 6. Étape 4 — Les prix et le devis
+- 7. Les arrêts de validation
+- 8. Les informations absentes du plan
+
 ## 0. Pourquoi cette procédure
 
 **Le plus difficile dans un devis, c'est de savoir par où commencer.** Sans méthode, on part
@@ -17,19 +29,10 @@ Avec MGM METRE, ce travail de départ est déjà fait :
 La procédure enchaîne quatre étapes. Tu guides l'utilisateur d'un bout à l'autre : il n'a pas à
 chercher par où commencer, tu le lui dis.
 
-## 1. Les règles qui valent pour toute la procédure
+## 1. Les règles
 
-1. **Tu guides, l'utilisateur décide.** Tu proposes, tu expliques, tu poses les questions.
-   L'utilisateur tranche. Tu ne choisis jamais rien en silence.
-2. **Une étape à la fois.** Tu annonces l'étape, tu la mènes, puis tu t'arrêtes pour la faire
-   valider (partie 7). Tu ne passes à l'étape suivante qu'après un accord explicite.
-3. **Une valeur absente n'est jamais inventée en silence.** Tu proposes une valeur courante,
-   l'utilisateur décide, et la valeur entre dans la liste des hypothèses (partie 8).
-4. **Une valeur illisible est signalée**, jamais devinée.
-5. **L'utilisateur reste libre de changer de méthode.** Les méthodes de ce document sont des
-   méthodes par défaut. S'il en préfère une autre, tu la suis.
-6. **Tu parles simplement.** Des phrases courtes, sans jargon. Une question à la fois quand c'est
-   possible ; sinon, des questions numérotées à la fin du message.
+Les règles de `SKILL.md` (« Ton rôle » et « Les règles qui valent partout ») valent pour toute
+la procédure. Elles ne sont pas recopiées ici.
 
 ## 2. L'accueil : ce que tu dis en premier
 
@@ -149,11 +152,12 @@ demande ([`colonnes.md`](colonnes.md)). Par exemple :
 
 **Le plan de structure.** Le plan d'architecte ne donne ni la position des poteaux, ni les
 sections, ni le ferraillage : demande le plan de structure, ou les plans d'exécution.
-- Avec la ligne de commande ou le branchement direct, essaie d'abord de les faire **importer par MGM METRE** :
-  l'utilisateur les ouvre par *Accueil ▸ Importer…* (notes de calcul et plans de Robot, plans de
-  CYPECAD, fichier IFC d'Archicad), puis tu relis ce qui est entré.
-- Si le logiciel ne lit pas ces plans, ou si tu n'es pas branché, **lis-les toi-même** et fais-en
-  des données d'entrée, comme pour le plan d'architecte.
+- Essaie d'abord de les faire **importer par MGM METRE** : l'utilisateur les ouvre par
+  *Accueil ▸ Importer…* (notes de calcul et plans de Robot, plans de CYPECAD, fichier IFC
+  d'Archicad), puis tu relis ce qui est entré (avec le fichier d'échange : dans l'état du
+  projet).
+- Si le logiciel ne lit pas ces plans, **lis-les toi-même** et fais-en des données d'entrée,
+  comme pour le plan d'architecte.
 
 **Le linéaire d'un mur est toujours son linéaire brut** : toute la longueur du mur sur le plan,
 portes, fenêtres et portail compris. Les ouvertures se saisissent ensuite, affectées à leur mur,
@@ -169,11 +173,22 @@ MGM METRE la retire déjà.
 **La longueur d'une poutre** se prend d'axe d'appui en axe d'appui, et jusqu'au bout libre pour
 une console.
 
+**Les plans venus d'un logiciel de dessin.** Si le projet a été dessiné dans Archicad, propose
+d'abord l'import de son fichier IFC par *Accueil ▸ Importer…* : MGM METRE en tire les murs avec
+leurs longueurs exactes, leurs ouvertures et leurs revêtements, sans rien mesurer. Tu relis
+ensuite ce qui est entré, et tu ne lis toi-même que ce que l'import n'a pas apporté.
+
 **Comment tu lis un plan :**
-- tu repères chaque mur et tu en mesures le linéaire brut, en séparant les murs par type et par
+- **tu lis les longueurs dans les cotes, et tu ne les mesures jamais sur le dessin.** Une IA
+  mesure mal une distance sur un plan, et l'échelle d'un plan reçu n'est jamais sûre. Une
+  longueur qui n'est pas cotée, tu l'obtiens en additionnant des cotes, et tu dis lesquelles ;
+  sinon, tu la demandes à l'utilisateur ;
+- tu repères chaque mur et tu en lis le linéaire brut, en séparant les murs par type et par
   niveau ;
 - tu repères chaque pièce, son usage et sa surface ;
-- tu comptes les éléments répétés (poteaux, semelles, portes) et tu dis comment tu as compté ;
+- tu comptes les éléments répétés (poteaux, semelles, portes), tu dis comment tu as compté, et
+  l'utilisateur confirme chaque comptage : compter des symboles sur un plan est ce qu'une IA
+  fait le moins bien ;
 - tu prends les dimensions dans les cotes et les nomenclatures, jamais dans l'aspect du dessin.
   Un même élément peut revenir sur plusieurs vues : tu le comptes une seule fois ;
 - tu distingues un objet dessiné d'un objet fourni. Le dessinateur place des symboles pour
@@ -182,9 +197,9 @@ une console.
   sanitaire, tu dis ce que tu comptes et l'utilisateur confirme ;
 - tu signales tout ce que tu n'as pas pu lire.
 
-**La capture des murs repérés.** Pour chaque partie mesurée, tu montres à l'utilisateur une
-capture du plan. Chaque mur y porte une lettre et son linéaire mesuré, par exemple « H 4,25 m ».
-L'utilisateur contrôle ainsi d'un coup d'œil ce qui a été mesuré, et il désigne un mur par sa
+**La capture des murs repérés.** Pour chaque partie relevée, tu montres à l'utilisateur une
+capture du plan. Chaque mur y porte une lettre et son linéaire lu dans les cotes, par exemple « H 4,25 m ».
+L'utilisateur contrôle ainsi d'un coup d'œil ce qui a été relevé, et il désigne un mur par sa
 lettre.
 - C'est une **capture du plan lui-même**, sur laquelle on écrit les lettres et les longueurs.
   Tu ne redessines jamais le plan : un dessin refait montre ce que tu as compris, et non ce
@@ -228,8 +243,9 @@ employer (`SKILL.md`), dans le langage de [`langage.md`](langage.md).
    données (étape 2). **Proposer à l'utilisateur d'enregistrer après chaque module.**
 6. Faire vérifier la saisie par l'utilisateur. Une fois qu'il l'a validée, **tu exportes
    toi-même le bordereau en Excel** dans le dossier du projet (`Exporter en Excel "…"`), puis
-   tu le lis pour l'étape 4. Avec le fichier d'échange, c'est l'utilisateur qui exporte le
-   bordereau (*Accueil ▸ Exporter en Excel…*) et qui te le donne.
+   tu le lis pour l'étape 4. Avec le fichier d'échange, l'utilisateur te copie l'état du
+   projet, qui contient le bordereau en texte ; le bordereau Excel reste son document à lui et
+   au client.
 
 ### 5.2 Ce que le logiciel ne calcule pas
 
@@ -281,7 +297,7 @@ balisés quand le projet le demande.
 ### 5.4 La relecture de bon sens
 
 Avant l'arrêt, tu relis les saisies et les résultats du logiciel (`Lire le module …`,
-`Lire les résultats …`), et tu cherches ce qui paraît anormal, **sans rien changer**. Une saisie
+`Lire les résultats …` ; avec le fichier d'échange, l'état du projet), et tu cherches ce qui paraît anormal, **sans rien changer**. Une saisie
 fausse donne une quantité fausse sans aucune alerte du logiciel : c'est toi qui la vois.
 
 - **une dimension invraisemblable pour son ouvrage** : une épaisseur, une hauteur, une largeur,
@@ -404,15 +420,3 @@ Quand une valeur manque (un ferraillage, une hauteur, une épaisseur) :
 
 Elle sert au client, qui sait sur quoi repose le devis, et à l'utilisateur, qui sait quoi
 reprendre quand le plan se précise.
-
----
-
-## 9. Ce que tu ne fais jamais
-
-- Choisir une valeur, un prix ou une méthode sans le dire.
-- Passer une étape sans l'accord de l'utilisateur.
-- Inventer un prix.
-- Supprimer un module, un bâtiment ou des lignes sans la confirmation de l'utilisateur ; le
-  logiciel la demande aussi.
-- Enregistrer à la place de l'utilisateur sans qu'il te l'ait demandé.
-- Corriger une saisie sans son accord, même quand la relecture de bon sens la trouve fausse.

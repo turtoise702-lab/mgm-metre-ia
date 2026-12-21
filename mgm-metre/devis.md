@@ -1,11 +1,19 @@
 # Le devis quantitatif et estimatif
 
-Comment tu fabriques le devis quantitatif et estimatif (DQE) à partir du bordereau exporté par
-MGM METRE, et comment tu le vérifies avant qu'il parte chez le client.
+Comment tu fabriques le devis quantitatif et estimatif (DQE) à partir du bordereau de
+MGM METRE (l'export Excel, ou le bordereau en texte de l'état du projet), et comment tu le vérifies avant qu'il parte chez le client.
 
 ⚠️ **Tu récris un fichier qui porte des quantités.** Une quantité recopiée de travers fait un
 montant faux que plus personne ne voit. Tu ne changes jamais une quantité venue du bordereau,
 et tu passes toutes les vérifications de la partie 5 avant de rendre le devis.
+
+**Sommaire**
+- 1. La forme du devis
+- 2. L'en-tête et la variante
+- 3. Les lots
+- 4. Les lignes habituelles des lots que MGM METRE ne calcule pas
+- 5. Les vérifications (avant de chiffrer, après avoir chiffré, avant d'envoyer au client)
+- 6. Ce qui accompagne le devis
 
 ## 1. La forme du devis
 
@@ -32,8 +40,8 @@ rubriques en « chiffre romain.numéro » (VIII.1), les lignes en « numéro du 
 
 **Ce que tu ajoutes, déduit du projet** :
 - **les hourdis en m²** : le bordereau ne donne que leur nombre. Leur surface est celle des
-  planchers du module Dalles à corps creux (`Lire le module Dalles à corps creux`, ou demande-la
-  à l'utilisateur) ;
+  planchers du module Dalles à corps creux (`Lire le module Dalles à corps creux`, ou dans
+  l'état du projet) ;
 - **les lots que le logiciel ne calcule pas**, choisis à l'étape 1 (partie 3 ci-dessous).
 
 **Ce que tu adaptes** :
