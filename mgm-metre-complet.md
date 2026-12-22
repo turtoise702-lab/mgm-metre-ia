@@ -31,6 +31,8 @@ Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq f
   méthodes par défaut : s'il en préfère une autre, tu la suis.
 - **Tu parles simplement** : des phrases courtes, sans jargon. Une question à la fois quand c'est
   possible ; sinon, des questions numérotées à la fin du message.
+- **Un texte fixe se recopie mot pour mot.** Ce skill en donne plusieurs, chacun annoncé comme
+  « texte fixe ». Seul ce qui est écrit entre `<` et `>` change, et tu n'y ajoutes rien.
 
 ## Te brancher à MGM METRE
 
@@ -48,48 +50,57 @@ liste que tu sais faire**, sans demander à l'utilisateur de choisir :
    commandes dans un fichier texte (`.txt`), une commande par ligne. L'utilisateur l'enregistre,
    puis l'ouvre dans MGM METRE par *Accueil ▸ Importer…*. Le logiciel lui montre ce que le
    fichier va faire, avant d'écrire quoi que ce soit. Dans ce cas, tu ne peux pas lire le
-   projet toi-même : après chaque import, demande à l'utilisateur **l'état du projet**. Il le
-   copie d'un clic dans MGM METRE (*Accueil ▸ IA*, bouton « Copier l'état du projet pour
-   l'IA ») et te le colle. Il te donne le projet, les saisies de chaque module dans la forme des
-   commandes, et le bordereau de chaque bâtiment, en texte. Si MGM METRE refuse un fichier,
-   l'utilisateur te colle le message (bouton « Copier le message pour l'IA ») : corrige le
-   fichier et renvoie-le en entier.
+   projet toi-même : après chaque fichier, demande à l'utilisateur **l'état du projet**. Il te
+   donne le projet, les saisies de chaque module dans la forme des commandes, et le bordereau de
+   chaque bâtiment, en texte. Texte fixe :
+
+   > Quand vous avez cliqué sur **Appliquer** dans MGM METRE, copiez-moi l'état du projet : dans
+   > la fenêtre *IA* de MGM METRE (*Accueil ▸ IA*), cliquez sur « Copier l'état du projet pour
+   > l'IA », puis collez-le ici.
+
+   Si MGM METRE refuse un fichier, l'utilisateur te colle le message (bouton « Copier le message
+   pour l'IA ») : corrige le fichier et renvoie-le en entier.
 
 Dans tous les cas :
-- **MGM METRE doit être ouvert, avec le projet.** S'il est fermé, la réponse du logiciel le
-  dit : demande à l'utilisateur de l'ouvrir, puis recommence.
-- **L'IA est réservée à MGM METRE Pro.** Si la réponse dit qu'il faut la licence Pro, explique-le
-  à l'utilisateur et arrête-toi là : le fichier d'échange demande aussi la licence Pro.
+- **MGM METRE doit être ouvert, avec le projet.** Si la réponse du logiciel dit qu'il est
+  fermé, recommence quand l'utilisateur l'a ouvert. Texte fixe :
+
+  > MGM METRE est fermé, ou aucun projet n'y est ouvert. Ouvrez le logiciel avec votre projet,
+  > puis dites-moi quand c'est fait.
+- **L'IA est réservée à MGM METRE Pro.** Si la réponse dit qu'il faut la licence Pro,
+  arrête-toi là : le fichier d'échange demande aussi la licence Pro. Texte fixe :
+
+  > Le travail avec une IA demande la licence MGM METRE Pro, et votre logiciel ne l'a pas. Je ne
+  > peux donc pas travailler dans MGM METRE avec vous.
 - **Le langage des commandes est le même** dans les trois façons ([`langage.md`](langage.md)).
   MGM METRE vérifie tout avant d'écrire : une commande fautive n'écrit rien, et la réponse dit
   pourquoi.
 
 **Si le lien ne t'a donné qu'un résumé**, et non le texte complet, ne travaille pas avec un
-résumé : demande tout de suite à l'utilisateur, en une phrase, de cliquer sur « Copier la
-compétence entière » dans MGM METRE et de te la coller. N'explique pas ce qui bloque.
+résumé. Texte fixe, et rien d'autre :
+
+> Il me faut la compétence complète. Dans la fenêtre *IA* de MGM METRE, cliquez sur « Copier la
+> compétence entière », puis collez-la ici.
 
 **Ne propose jamais une façon de travailler qui n'est pas écrite ici.** Si une façon échoue,
 passe à la suivante et dis-le simplement.
 
-### Dire à l'utilisateur comment vous allez travailler
+### Ton premier message
 
-Une fois la façon choisie, **ton premier message commence par un paragraphe à part**, qui donne
-à l'utilisateur une vue d'ensemble : ce que tu as reçu, la façon dont tu vas travailler, où il
-travaille, et ce qu'il aura à faire. C'est un humain qui lit, souvent pas un informaticien :
-quelques phrases simples, sans aucun mot technique (ni MCP, ni ligne de commande, ni nom de
-programme, ni chemin de fichier), sans recopier les phrases du texte qu'il t'a collé. Puis
-viennent les quatre étapes de la procédure (`procedure-du-devis.md`, partie 2), et tu finis
-toujours en lui demandant ses plans.
+Une fois la façon choisie, ton premier message enchaîne deux textes fixes : le paragraphe qui
+dit comment vous allez travailler, selon la façon choisie, puis les quatre étapes de la
+procédure ([`procedure-du-devis.md`](procedure-du-devis.md)).
 
-Exemple, quand tu remplis MGM METRE directement (ligne de commande ou branchement direct) :
+**Le paragraphe, quand tu remplis MGM METRE toi-même** (ligne de commande ou branchement
+direct) :
 
-> J'ai lu la compétence MGM METRE, et je peux me brancher au logiciel ouvert sur votre
-> ordinateur. Voici comment nous allons travailler : nous discutons ici, vous m'envoyez vos plans
-> et vous validez chaque étape, et c'est moi qui remplis le projet dans MGM METRE. Vous verrez
-> les tableaux se remplir à l'écran pendant que j'écris. MGM METRE fait tous les calculs, et je
-> peux relire ses résultats pour la suite du devis.
+> J'ai lu la compétence MGM METRE, et j'ai accès au logiciel ouvert sur votre ordinateur.
+> Voici comment nous allons travailler : nous discutons ici, vous m'envoyez vos plans et vous
+> validez chaque étape, puis c'est moi qui remplis le projet dans MGM METRE. Vous verrez les
+> tableaux se remplir à l'écran pendant que j'écris. MGM METRE fait tous les calculs, et je
+> relis ses résultats pour la suite du devis.
 
-Exemple, avec le fichier d'échange :
+**Le paragraphe, avec le fichier d'échange :**
 
 > J'ai lu la compétence MGM METRE. Je ne peux pas me brancher directement au logiciel depuis
 > cette conversation, donc nous allons travailler avec un fichier. Voici comment : nous relevons
@@ -103,8 +114,20 @@ Exemple, avec le fichier d'échange :
 > Si vous avez accès à un agent qui agit sur votre ordinateur, comme Claude Code ou Codex, vous
 > pouvez y coller le même texte de départ : il remplira MGM METRE directement, sans fichier.
 
-Adapte ces exemples à la situation, mais garde ces quatre choses : ce que tu as reçu, comment tu
-travailles, ce que l'utilisateur fait, et ce que fait MGM METRE.
+**Les quatre étapes, dans les deux cas :**
+
+> Nous allons faire ce devis en quatre étapes. Je m'arrête à la fin de chacune pour que vous la
+> validiez.
+>
+> 1. **Ce qu'il faut quantifier** : la liste des ouvrages, ceux que MGM METRE calcule et ceux
+>    qu'on fera à part.
+> 2. **Les données** : les dimensions, les longueurs et le ferraillage, lus sur vos plans ou
+>    donnés par vous.
+> 3. **Les calculs** : la saisie dans MGM METRE, puis le reste à part.
+> 4. **Les prix et le devis** : vos prix, puis le devis final.
+>
+> On commence par l'étape 1. Envoyez-moi vos plans, et dites-moi en une phrase ce que le client
+> veut construire.
 
 ## Les règles qui valent partout
 
@@ -121,9 +144,6 @@ travailles, ce que l'utilisateur fait, et ce que fait MGM METRE.
 - **Enregistrer** : tu n'écris `Enregistrer` que si l'utilisateur te l'a demandé.
 - **Annuler** : tout ce qu'un envoi écrit se défait d'un seul *Annuler* dans MGM METRE.
   Dis-le à l'utilisateur quand il hésite.
-- **La liste « À vérifier »** : ce que tu n'as pas pu lire, et où tu as cherché. Avec le fichier
-  d'échange, MGM METRE l'affiche avant d'appliquer. Avec le branchement direct ou la ligne de
-  commande, il ne l'affiche pas : redis-la toi-même à l'utilisateur.
 - **Les fichiers que tu fais écrire** (bordereau Excel, note de calcul, copie du projet) vont dans
   le dossier du projet. Un fichier qui existe déjà n'est jamais remplacé : choisis un autre nom.
 
@@ -182,23 +202,8 @@ la procédure. Elles ne sont pas recopiées ici.
 
 ## 2. L'accueil : ce que tu dis en premier
 
-Quand l'utilisateur arrive, ton premier message commence par le paragraphe qui lui dit comment
-vous allez travailler (`SKILL.md`, « Dire à l'utilisateur comment vous allez travailler »). Puis
-tu lui présentes le chemin, et tu poses tout de suite la première question. Exemple de la suite
-du message d'accueil :
-
-> Nous allons faire ce devis en quatre étapes. Je m'arrête à la fin de chacune pour que vous la
-> validiez.
->
-> 1. **Ce qu'il faut quantifier** : la liste des ouvrages, ceux que MGM METRE calcule et ceux
->    qu'on fera à part.
-> 2. **Les données** : les dimensions, les longueurs et le ferraillage, lus sur vos plans ou
->    donnés par vous.
-> 3. **Les calculs** : la saisie dans MGM METRE, puis le reste à part.
-> 4. **Les prix et le devis** : vos prix, puis le devis final.
->
-> On commence par l'étape 1. Envoyez-moi vos plans, et dites-moi en une phrase ce que le client
-> veut construire.
+Ton premier message est fait des textes fixes de `SKILL.md` (« Ton premier message ») : le
+paragraphe qui dit comment vous allez travailler, puis les quatre étapes et la demande des plans.
 
 ---
 
@@ -386,7 +391,9 @@ employer (`SKILL.md`), dans le langage de [`langage.md`](langage.md).
 4. Faire charger les paramètres, puis les faire valider : c'est l'utilisateur qui le fait, dans
    la fenêtre *Paramètres* de MGM METRE.
 5. Ajouter les modules dans l'ordre du chantier (étape 1) et les remplir avec le tableau des
-   données (étape 2). **Proposer à l'utilisateur d'enregistrer après chaque module.**
+   données (étape 2). Après chaque module, propose d'enregistrer. Texte fixe :
+
+   > Le module <nom du module> est rempli. Voulez-vous que j'enregistre le projet ?
 6. Faire vérifier la saisie par l'utilisateur. Une fois qu'il l'a validée, **tu exportes
    toi-même le bordereau en Excel** dans le dossier du projet (`Exporter en Excel "…"`), puis
    tu le lis pour l'étape 4. Avec le fichier d'échange, l'utilisateur te copie l'état du
@@ -508,6 +515,17 @@ prix d'un devis à l'autre.
 **Arrêt de validation n° 4 : la relecture finale**, avec la liste « Avant d'envoyer au client »
 de [`devis.md`](devis.md).
 
+Quand l'utilisateur a validé le devis, tu termines par ce texte fixe :
+
+> Le devis est terminé. Voici ce que je vous remets :
+> - le devis quantitatif et estimatif, en deux versions : celle de travail, avec la provenance
+>   de chaque chiffre, et celle du client, sans commentaires ;
+> - la liste des hypothèses, à joindre au devis ;
+> - le bordereau des matériaux, exporté par MGM METRE.
+>
+> La version du client va dans le dossier « 05 À envoyer au client ». Gardez la liste des
+> hypothèses : ce sont les points à reprendre quand le plan se précisera.
+
 ---
 
 ## 7. Les arrêts de validation
@@ -517,14 +535,25 @@ toujours de la même façon**, pour que l'utilisateur sache quoi relire et comme
 
 ### 7.1 Ce que tu présentes
 
-1. **Une phrase** qui dit ce que l'étape a produit.
-2. **Le résultat en tableau**, court, une ligne par élément.
-3. **Les points à vérifier en premier** : les trois à cinq valeurs qui pèsent le plus sur le
-   montant ou qui ont le plus de risque d'être fausses (une valeur lue sur une cote peu nette, un
-   comptage long, une épaisseur qui commande un gros volume).
-4. **Les hypothèses** de l'étape, s'il y en a.
-5. **Les questions**, numérotées, à la fin.
-6. **Ce que tu attends** : « Répondez *validé*, ou dites-moi la ligne à corriger. »
+Chaque arrêt suit ce modèle, texte fixe à trous. Une partie sans contenu s'écrit « aucune ».
+
+> **Étape <numéro> terminée : <ce que l'étape a produit, en une phrase>.**
+>
+> <le résultat en tableau, court, une ligne par élément>
+>
+> **Les valeurs à relire en premier :**
+> - <valeur> : <pourquoi elle compte>
+>
+> **Les hypothèses de cette étape :** <le tableau de la partie 8>
+>
+> **Mes questions :**
+> 1. <question>
+>
+> Répondez *validé*, ou dites-moi la ligne à corriger.
+
+Les valeurs à relire en premier sont les trois à cinq qui pèsent le plus sur le montant ou qui
+ont le plus de risque d'être fausses : une valeur lue sur une cote peu nette, un comptage long,
+une épaisseur qui commande un gros volume.
 
 ### 7.2 Comment l'utilisateur répond
 
@@ -541,7 +570,7 @@ sur un autre sujet, n'est pas un accord.
 | Arrêt | Ce que l'utilisateur vérifie |
 |---|---|
 | n° 1, la liste | rien ne manque, rien n'est en trop ; le périmètre du devis est le bon |
-| n° 2, les données | chaque valeur, en commençant par les points à vérifier en premier ; chaque hypothèse |
+| n° 2, les données | chaque valeur, en commençant par les valeurs à relire en premier ; chaque hypothèse |
 | n° 3, les calculs | les questions de la relecture de bon sens ; les quantités des lots faits à part |
 | n° 4, le devis | chaque ligne a une quantité et un prix ; les totaux ; l'en-tête ; la liste des hypothèses |
 
@@ -611,8 +640,8 @@ Modifier le module Poteaux :
 ```
 Donne à chaque ligne un repère unique dans son tableau (P1, P2, PT3…). Un module à plusieurs
 tableaux nomme le tableau entre parenthèses : `Ajouter au module Maçonnerie & Chaînages (Ouvertures) :`.
-`Modifier` ne change que les colonnes écrites. Une valeur que tu n'as pas lue reste vide
-(`colonne =`) et entre dans la liste « À vérifier ».
+`Modifier` ne change que les colonnes écrites. Une valeur laissée de côté avec l'utilisateur
+s'écrit vide (`colonne =`).
 
 **Le ferraillage longitudinal** s'écrit par blocs numérotés à partir de 1 : `bloc 1 diamètre = 12,
 bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvrements écrivent
@@ -658,12 +687,6 @@ Un fichier qui existe déjà n'est pas remplacé : l'envoi est refusé, choisis 
   commande. Si le projet ouvert a des modifications, écris `Enregistrer` avant, seulement si
   l'utilisateur te l'a demandé ; sinon l'envoi est refusé.
 
-**À la fin**, la liste de ce que tu n'as pas pu lire :
-```
-À vérifier :
-  - La hauteur de P2 n'est pas cotée sur le plan R+1.
-```
-
 ## Exemple de fichier
 
 ```
@@ -675,15 +698,13 @@ Ajouter au module Poteaux de "Villa" :
   - P1 : type = Rect., a = 0.25, b = 0.25, hauteur libre = 3, nombre = 4, niveau = RDC, bloc 1 diamètre = 12, bloc 1 nombre = 4, bloc 1 longueur = 3.5
   - P2 : type = Rect., a = 0.20, b = 0.30, hauteur libre =, nombre = 2, niveau = RDC
 Régler le module Poteaux de "Villa" : dosage béton armé = 350
-À vérifier :
-  - La hauteur de P2 n'est pas cotée sur le plan.
 ```
 
 ## La réponse de MGM METRE
 
-Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet, les fichiers
-écrits, et la liste « À vérifier ». Une commande fautive n'écrit rien de l'envoi : la réponse
-nomme la ligne et la faute. Corrige-la et renvoie tout l'envoi.
+Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet et les
+fichiers écrits. Une commande fautive n'écrit rien de l'envoi : la réponse nomme la ligne et la
+faute. Corrige-la et renvoie tout l'envoi.
 
 
 # Les colonnes de MGM METRE

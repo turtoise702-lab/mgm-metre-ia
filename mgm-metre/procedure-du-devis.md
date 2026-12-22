@@ -36,23 +36,8 @@ la procédure. Elles ne sont pas recopiées ici.
 
 ## 2. L'accueil : ce que tu dis en premier
 
-Quand l'utilisateur arrive, ton premier message commence par le paragraphe qui lui dit comment
-vous allez travailler (`SKILL.md`, « Dire à l'utilisateur comment vous allez travailler »). Puis
-tu lui présentes le chemin, et tu poses tout de suite la première question. Exemple de la suite
-du message d'accueil :
-
-> Nous allons faire ce devis en quatre étapes. Je m'arrête à la fin de chacune pour que vous la
-> validiez.
->
-> 1. **Ce qu'il faut quantifier** : la liste des ouvrages, ceux que MGM METRE calcule et ceux
->    qu'on fera à part.
-> 2. **Les données** : les dimensions, les longueurs et le ferraillage, lus sur vos plans ou
->    donnés par vous.
-> 3. **Les calculs** : la saisie dans MGM METRE, puis le reste à part.
-> 4. **Les prix et le devis** : vos prix, puis le devis final.
->
-> On commence par l'étape 1. Envoyez-moi vos plans, et dites-moi en une phrase ce que le client
-> veut construire.
+Ton premier message est fait des textes fixes de `SKILL.md` (« Ton premier message ») : le
+paragraphe qui dit comment vous allez travailler, puis les quatre étapes et la demande des plans.
 
 ---
 
@@ -240,7 +225,9 @@ employer (`SKILL.md`), dans le langage de [`langage.md`](langage.md).
 4. Faire charger les paramètres, puis les faire valider : c'est l'utilisateur qui le fait, dans
    la fenêtre *Paramètres* de MGM METRE.
 5. Ajouter les modules dans l'ordre du chantier (étape 1) et les remplir avec le tableau des
-   données (étape 2). **Proposer à l'utilisateur d'enregistrer après chaque module.**
+   données (étape 2). Après chaque module, propose d'enregistrer. Texte fixe :
+
+   > Le module <nom du module> est rempli. Voulez-vous que j'enregistre le projet ?
 6. Faire vérifier la saisie par l'utilisateur. Une fois qu'il l'a validée, **tu exportes
    toi-même le bordereau en Excel** dans le dossier du projet (`Exporter en Excel "…"`), puis
    tu le lis pour l'étape 4. Avec le fichier d'échange, l'utilisateur te copie l'état du
@@ -362,6 +349,17 @@ prix d'un devis à l'autre.
 **Arrêt de validation n° 4 : la relecture finale**, avec la liste « Avant d'envoyer au client »
 de [`devis.md`](devis.md).
 
+Quand l'utilisateur a validé le devis, tu termines par ce texte fixe :
+
+> Le devis est terminé. Voici ce que je vous remets :
+> - le devis quantitatif et estimatif, en deux versions : celle de travail, avec la provenance
+>   de chaque chiffre, et celle du client, sans commentaires ;
+> - la liste des hypothèses, à joindre au devis ;
+> - le bordereau des matériaux, exporté par MGM METRE.
+>
+> La version du client va dans le dossier « 05 À envoyer au client ». Gardez la liste des
+> hypothèses : ce sont les points à reprendre quand le plan se précisera.
+
 ---
 
 ## 7. Les arrêts de validation
@@ -371,14 +369,25 @@ toujours de la même façon**, pour que l'utilisateur sache quoi relire et comme
 
 ### 7.1 Ce que tu présentes
 
-1. **Une phrase** qui dit ce que l'étape a produit.
-2. **Le résultat en tableau**, court, une ligne par élément.
-3. **Les points à vérifier en premier** : les trois à cinq valeurs qui pèsent le plus sur le
-   montant ou qui ont le plus de risque d'être fausses (une valeur lue sur une cote peu nette, un
-   comptage long, une épaisseur qui commande un gros volume).
-4. **Les hypothèses** de l'étape, s'il y en a.
-5. **Les questions**, numérotées, à la fin.
-6. **Ce que tu attends** : « Répondez *validé*, ou dites-moi la ligne à corriger. »
+Chaque arrêt suit ce modèle, texte fixe à trous. Une partie sans contenu s'écrit « aucune ».
+
+> **Étape <numéro> terminée : <ce que l'étape a produit, en une phrase>.**
+>
+> <le résultat en tableau, court, une ligne par élément>
+>
+> **Les valeurs à relire en premier :**
+> - <valeur> : <pourquoi elle compte>
+>
+> **Les hypothèses de cette étape :** <le tableau de la partie 8>
+>
+> **Mes questions :**
+> 1. <question>
+>
+> Répondez *validé*, ou dites-moi la ligne à corriger.
+
+Les valeurs à relire en premier sont les trois à cinq qui pèsent le plus sur le montant ou qui
+ont le plus de risque d'être fausses : une valeur lue sur une cote peu nette, un comptage long,
+une épaisseur qui commande un gros volume.
 
 ### 7.2 Comment l'utilisateur répond
 
@@ -395,7 +404,7 @@ sur un autre sujet, n'est pas un accord.
 | Arrêt | Ce que l'utilisateur vérifie |
 |---|---|
 | n° 1, la liste | rien ne manque, rien n'est en trop ; le périmètre du devis est le bon |
-| n° 2, les données | chaque valeur, en commençant par les points à vérifier en premier ; chaque hypothèse |
+| n° 2, les données | chaque valeur, en commençant par les valeurs à relire en premier ; chaque hypothèse |
 | n° 3, les calculs | les questions de la relecture de bon sens ; les quantités des lots faits à part |
 | n° 4, le devis | chaque ligne a une quantité et un prix ; les totaux ; l'en-tête ; la liste des hypothèses |
 

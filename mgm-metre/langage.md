@@ -41,8 +41,8 @@ Modifier le module Poteaux :
 ```
 Donne à chaque ligne un repère unique dans son tableau (P1, P2, PT3…). Un module à plusieurs
 tableaux nomme le tableau entre parenthèses : `Ajouter au module Maçonnerie & Chaînages (Ouvertures) :`.
-`Modifier` ne change que les colonnes écrites. Une valeur que tu n'as pas lue reste vide
-(`colonne =`) et entre dans la liste « À vérifier ».
+`Modifier` ne change que les colonnes écrites. Une valeur laissée de côté avec l'utilisateur
+s'écrit vide (`colonne =`).
 
 **Le ferraillage longitudinal** s'écrit par blocs numérotés à partir de 1 : `bloc 1 diamètre = 12,
 bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvrements écrivent
@@ -88,12 +88,6 @@ Un fichier qui existe déjà n'est pas remplacé : l'envoi est refusé, choisis 
   commande. Si le projet ouvert a des modifications, écris `Enregistrer` avant, seulement si
   l'utilisateur te l'a demandé ; sinon l'envoi est refusé.
 
-**À la fin**, la liste de ce que tu n'as pas pu lire :
-```
-À vérifier :
-  - La hauteur de P2 n'est pas cotée sur le plan R+1.
-```
-
 ## Exemple de fichier
 
 ```
@@ -105,12 +99,10 @@ Ajouter au module Poteaux de "Villa" :
   - P1 : type = Rect., a = 0.25, b = 0.25, hauteur libre = 3, nombre = 4, niveau = RDC, bloc 1 diamètre = 12, bloc 1 nombre = 4, bloc 1 longueur = 3.5
   - P2 : type = Rect., a = 0.20, b = 0.30, hauteur libre =, nombre = 2, niveau = RDC
 Régler le module Poteaux de "Villa" : dosage béton armé = 350
-À vérifier :
-  - La hauteur de P2 n'est pas cotée sur le plan.
 ```
 
 ## La réponse de MGM METRE
 
-Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet, les fichiers
-écrits, et la liste « À vérifier ». Une commande fautive n'écrit rien de l'envoi : la réponse
-nomme la ligne et la faute. Corrige-la et renvoie tout l'envoi.
+Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet et les
+fichiers écrits. Une commande fautive n'écrit rien de l'envoi : la réponse nomme la ligne et la
+faute. Corrige-la et renvoie tout l'envoi.
