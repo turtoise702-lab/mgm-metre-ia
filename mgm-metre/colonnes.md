@@ -270,7 +270,7 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 
 - `Régler l'écran Terrassement` : coefficient compactage dallage, coefficient compactage fouilles, coefficient foisonnement deblais, coefficient perte beton, dosage beton proprete, epaisseur beton proprete rigoles, epaisseur brique fondation, hauteur soubassement, largeur fouille rigoles, lineaire fouilles rigoles, profondeur fouille rigoles, ratio gravier proprete, ratio sable proprete, reutiliser terre des fouilles, surlargeur fouilles
 - `Régler l'écran Revêtements` : coefficient perte revetements
-- `Régler le projet` : date etablissement, indice revision, lieu travaux, maitre oeuvre, maitre ouvrage, nom projet, responsable metre
+- `Régler le projet` : date etablissement, indice revision, lieu travaux, maitre oeuvre, maitre ouvrage, nom projet, note entete devis, note total devis, responsable metre, tva devis, variante devis
 - valeurs par défaut (`Régler <clé> = <valeur>`) : longueur_barre_commerciale, dosage_beton_arme, dosage_beton_proprete, dosage_beton_dallage, ratio_sable, ratio_gravier, ratio_sable_proprete, ratio_gravier_proprete, coefficient_perte_acier, coefficient_perte_beton, coefficient_perte_coffrage, coefficient_perte_revetements, coefficient_perte_agglos, dosage_ciment_mortier, ratio_sable_mortier, epaisseur_joint_mortier, coefficient_foisonnement_deblais, coefficient_compactage_fouilles, coefficient_compactage_dallage
 
 ## Les colonnes des catalogues et des barèmes
