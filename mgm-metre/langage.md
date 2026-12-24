@@ -13,6 +13,12 @@ Avec le branchement direct ou la ligne de commande seulement. Commence toujours 
 - `Lire les résultats du module Poteaux` / `du bâtiment "Villa"` / `de l'écran Synthèse` / `du projet`
 - `Lire la note de la ligne P1 du module Poteaux` / `du module …` / `de l'écran Terrassement` / `du bâtiment …` / `du projet` — les étapes du calcul
 
+- `Lire le devis [de "Villa"]` — les lignes du devis avec leurs prix et leurs montants, les totaux du projet, et ce qui manque
+- `Lire les lignes sans prix du devis [de "Villa"]` — seulement ce qu'il reste à chiffrer
+- `Lire les lignes habituelles du module Plomberie sanitaire` — la liste de l'utilisateur pour ce module de saisie
+- `Lire les bibliothèques` ; `Lire la bibliothèque "Lomé 2027"` — les bibliothèques de prix de l'ordinateur
+- `Lire la bibliothèque "Lomé 2027" pour le devis [de "Villa"]` — ce qu'elle changerait au devis, sans rien écrire
+
 Une lecture trop longue est coupée : resserre-la (un module, un niveau, une ligne).
 
 Réutilise les noms déjà présents dans le projet (bâtiments, niveaux, revêtements, types
@@ -44,6 +50,20 @@ tableaux nomme le tableau entre parenthèses : `Ajouter au module Maçonnerie & 
 `Modifier` ne change que les colonnes écrites. Une valeur laissée de côté avec l'utilisateur
 s'écrit vide (`colonne =`).
 
+**Les modules de saisie** (travaux préparatoires, toiture, électricité, climatisation, sécurité
+incendie, plomberie, autres travaux) n'ont pas de repère : la ligne se désigne par sa
+désignation, entre guillemets. L'unité est obligatoire à l'ajout.
+```
+Ajouter au module Plomberie sanitaire de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : unité = U, quantité = 3, niveau = RDC
+  - "Lavabo simple complet avec robinetterie" : unité = U, quantité = 2, niveau = R+1
+Modifier le module Plomberie sanitaire de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : niveau = R+1, quantité = 4
+```
+Quand la même désignation revient à plusieurs niveaux, `niveau` dit laquelle modifier. Pour
+déplacer ou renommer une ligne : `nouveau niveau = …`, `nouvelle désignation = …`. Pour en
+supprimer une : `Supprimer les lignes "Lavabo…" du module Plomberie sanitaire au niveau "RDC"`.
+
 **Le ferraillage longitudinal** s'écrit par blocs numérotés à partir de 1 : `bloc 1 diamètre = 12,
 bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvrements écrivent
 `bloc 1 coefficient = 40` au lieu de la longueur. La fosse a deux familles : `poteau bloc 1 …` et
@@ -73,14 +93,39 @@ Pour renommer une entrée : `nom = <nouveau nom>`.
 
 **Les autres gestes**
 - `Dupliquer la ligne P1 du module Poteaux en P1bis`
-- `Copier de "Villa" vers "Annexe" : niveaux, revêtements, barème des agglos, barème des fosses, terrassement, modules, valeurs par défaut` (la façon de travailler, jamais les lignes de métré)
+- `Copier de "Villa" vers "Annexe" : niveaux, revêtements, barème des agglos, barème des fosses, terrassement, modules, valeurs par défaut, prix du devis` (la façon de travailler, jamais les lignes de métré ; les prix remplissent les cases vides des lignes identiques)
 - `Renommer le bâtiment "Villa" en "Villa R+1"`, `Modifier le bâtiment "Villa" : code = V1`
 - `Ouvrir le bâtiment "Annexe"` (les commandes sans « de "…" » le visent ensuite)
 - `Enregistrer`
 
+**Les prix du devis** — un en-tête, puis une ligne par prix, la désignation du devis entre guillemets :
+```
+Ajouter les prix du devis de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : prix = 45000, origine = devis de mars 2026
+  - "Béton armé pour Poteaux" : niveau = R+1, prix = 160000, origine = donné par l'utilisateur
+```
+- Le prix est le prix unitaire hors taxes. `origine` est obligatoire : elle s'affiche dans
+  l'écran Devis.
+- Sans `niveau`, le prix vaut pour cette ligne à tous les niveaux.
+- Si deux lots ou deux unités portent la même désignation, ajoute `lot = …` ou `unité = …`.
+- `Ajouter` refuse une ligne qui a déjà un autre prix. `Modifier les prix du devis :` le
+  remplace ; `prix =` laissé vide l'efface.
+
+**Les bibliothèques de prix** — l'utilisateur les crée dans MGM METRE (*Bibliothèques de prix…*) :
+- `Appliquer la bibliothèque "Lomé 2027" [au devis de "Villa"]` : remplit les cases vides.
+  Ajoute `en remplaçant les prix` pour changer aussi les prix différents.
+- `Enregistrer les prix du devis [de "Villa"] dans la bibliothèque "Lomé 2027"` : ajoute ceux
+  qui lui manquent. Ajoute `en remplaçant les prix` pour changer aussi les siens. *Annuler* ne
+  défait pas cette écriture : la bibliothèque est hors du projet.
+
+**L'en-tête du devis** se remplit par `Régler le projet : …` : nom projet, maitre ouvrage, lieu
+travaux, date etablissement (2026-12-24), variante devis, note entete devis, tva devis, note
+total devis.
+
 **Les fichiers** — écrits dans le dossier du fichier du projet ; donne le nom seul, sans dossier.
 Un fichier qui existe déjà n'est pas remplacé : l'envoi est refusé, choisis un autre nom.
-- `Exporter en Excel "Devis Villa.xlsx"` — le bordereau
+- `Exporter en Excel "Bordereau Villa.xlsx"` — le bordereau des matériaux
+- `Exporter le devis en Excel "Devis Villa.xlsx"` — le devis quantitatif et estimatif
 - `Enregistrer la note du module Poteaux dans "Note poteaux.docx"` (la portée s'écrit comme pour
   `Lire la note` ; un nom en `.txt` donne la note en texte)
 - `Enregistrer sous "Villa v2.mtr"` (le projet continue dans ce fichier)
@@ -103,6 +148,6 @@ Régler le module Poteaux de "Villa" : dosage béton armé = 350
 
 ## La réponse de MGM METRE
 
-Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet et les
+Elle rend les lectures demandées, ce qu'une bibliothèque de prix a écrit ou laissé de côté, le nombre de commandes qui ont changé le projet et les
 fichiers écrits. Une commande fautive n'écrit rien de l'envoi : la réponse nomme la ligne et la
 faute. Corrige-la et renvoie tout l'envoi.

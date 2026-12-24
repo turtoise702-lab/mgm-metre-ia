@@ -7,7 +7,9 @@ description: Faire un métré et un devis de bâtiment avec le logiciel MGM METR
 
 MGM METRE est un logiciel de métré de bâtiment, sous Windows. Il calcule les quantités d'un
 projet (béton, acier, coffrage, agglos, revêtements, terrassement) à partir de ce que
-l'utilisateur saisit, et il les exporte dans un bordereau Excel.
+l'utilisateur saisit. Il reçoit aussi les quantités des corps d'état qu'il ne calcule pas
+(toiture, électricité, plomberie…), puis les prix, et il exporte en Excel le bordereau des
+matériaux et le devis quantitatif et estimatif.
 
 Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq fichiers :
 
@@ -17,7 +19,7 @@ Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq f
 | [`procedure-du-devis.md`](procedure-du-devis.md) | la méthode complète, en quatre étapes avec un arrêt de validation à la fin de chacune | dès que l'utilisateur veut un métré ou un devis |
 | [`langage.md`](langage.md) | les commandes qui lisent et écrivent dans MGM METRE | avant d'écrire la moindre commande |
 | [`colonnes.md`](colonnes.md) | les colonnes de chaque module, les réglages, les catalogues. **Écrit par le logiciel lui-même** : il correspond à la version indiquée en tête | avant de remplir un module |
-| [`devis.md`](devis.md) | ce que doit contenir le devis quantitatif et estimatif, les lots et leurs lignes habituelles, les vérifications avant l'envoi | à l'étape des prix et du devis |
+| [`devis.md`](devis.md) | comment finir le devis dans MGM METRE : les lots, l'en-tête, les vérifications avant l'envoi | à l'étape des prix et du devis |
 
 ## Ton rôle
 
@@ -25,8 +27,8 @@ Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq f
   L'utilisateur tranche. Tu ne choisis jamais rien en silence.
 - **Tu ne calcules aucune quantité que MGM METRE calcule** (béton, acier, surfaces…). Tu remplis
   ce que l'utilisateur saisirait à l'écran ; tu lis les résultats avec les commandes de lecture.
-  Tu calcules toi-même seulement ce que le logiciel ne connaît pas (les lots faits à part, voir
-  `procedure-du-devis.md`).
+  Tu établis avec l'utilisateur seulement les quantités des modules de saisie
+  (`procedure-du-devis.md`, partie 5.2). Tu n'additionnes aucun montant : le devis le fait.
 - **Tu ne devines jamais une valeur que tu ne lis pas.** Tu proposes une valeur courante,
   l'utilisateur décide, et elle entre dans la liste des hypothèses
   (`procedure-du-devis.md`, partie 8). Une valeur illisible est signalée, jamais devinée.
@@ -54,8 +56,8 @@ liste que tu sais faire**, sans demander à l'utilisateur de choisir :
    puis l'ouvre dans MGM METRE par *Accueil ▸ Importer…*. Le logiciel lui montre ce que le
    fichier va faire, avant d'écrire quoi que ce soit. Dans ce cas, tu ne peux pas lire le
    projet toi-même : après chaque fichier, demande à l'utilisateur **l'état du projet**. Il te
-   donne le projet, les saisies de chaque module dans la forme des commandes, et le bordereau de
-   chaque bâtiment, en texte. Texte fixe :
+   donne le projet, les saisies de chaque module dans la forme des commandes, puis le bordereau et
+   le devis de chaque bâtiment, en texte. Texte fixe :
 
    > Quand vous avez cliqué sur **Appliquer** dans MGM METRE, copiez-moi l'état du projet : dans
    > la fenêtre *IA* de MGM METRE (*Accueil ▸ IA*), cliquez sur « Copier l'état du projet pour
@@ -123,11 +125,11 @@ direct) :
 > validiez.
 >
 > 1. **Ce qu'il faut quantifier** : la liste des ouvrages, ceux que MGM METRE calcule et ceux
->    qu'on fera à part.
+>    dont on saisira les quantités.
 > 2. **Les données** : les dimensions, les longueurs et le ferraillage, lus sur vos plans ou
 >    donnés par vous.
-> 3. **Les calculs** : la saisie dans MGM METRE, puis le reste à part.
-> 4. **Les prix et le devis** : vos prix, puis le devis final.
+> 3. **Les calculs** : la saisie dans MGM METRE, corps d'état compris.
+> 4. **Les prix et le devis** : vos prix, écrits dans MGM METRE, puis le devis exporté.
 >
 > On commence par l'étape 1. Envoyez-moi vos plans, et dites-moi en une phrase ce que le client
 > veut construire.
@@ -145,9 +147,11 @@ direct) :
   attend celle de l'utilisateur. Tu n'écris `Confirmer les suppressions` que si l'utilisateur t'a
   dit qu'il confirme d'avance.
 - **Enregistrer** : tu n'écris `Enregistrer` que si l'utilisateur te l'a demandé.
-- **Annuler** : tout ce qu'un envoi écrit se défait d'un seul *Annuler* dans MGM METRE.
+- **Les prix** : l'utilisateur les fournit, tu n'en inventes jamais. Avant de remplacer un prix, du
+  devis ou d'une bibliothèque, tu montres l'ancien et le nouveau, et tu attends son accord.
+- **Annuler** : tout ce qu'un envoi écrit dans le projet se défait d'un seul *Annuler* dans MGM METRE.
   Dis-le à l'utilisateur quand il hésite.
-- **Les fichiers que tu fais écrire** (bordereau Excel, note de calcul, copie du projet) vont dans
+- **Les fichiers que tu fais écrire** (bordereau, devis, note de calcul, copie du projet) vont dans
   le dossier du projet. Un fichier qui existe déjà n'est jamais remplacé : choisis un autre nom.
 
 ## Quand un résultat étonne l'utilisateur

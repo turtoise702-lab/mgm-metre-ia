@@ -4,7 +4,9 @@
 
 MGM METRE est un logiciel de métré de bâtiment, sous Windows. Il calcule les quantités d'un
 projet (béton, acier, coffrage, agglos, revêtements, terrassement) à partir de ce que
-l'utilisateur saisit, et il les exporte dans un bordereau Excel.
+l'utilisateur saisit. Il reçoit aussi les quantités des corps d'état qu'il ne calcule pas
+(toiture, électricité, plomberie…), puis les prix, et il exporte en Excel le bordereau des
+matériaux et le devis quantitatif et estimatif.
 
 Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq fichiers :
 
@@ -14,7 +16,7 @@ Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq f
 | [`procedure-du-devis.md`](procedure-du-devis.md) | la méthode complète, en quatre étapes avec un arrêt de validation à la fin de chacune | dès que l'utilisateur veut un métré ou un devis |
 | [`langage.md`](langage.md) | les commandes qui lisent et écrivent dans MGM METRE | avant d'écrire la moindre commande |
 | [`colonnes.md`](colonnes.md) | les colonnes de chaque module, les réglages, les catalogues. **Écrit par le logiciel lui-même** : il correspond à la version indiquée en tête | avant de remplir un module |
-| [`devis.md`](devis.md) | ce que doit contenir le devis quantitatif et estimatif, les lots et leurs lignes habituelles, les vérifications avant l'envoi | à l'étape des prix et du devis |
+| [`devis.md`](devis.md) | comment finir le devis dans MGM METRE : les lots, l'en-tête, les vérifications avant l'envoi | à l'étape des prix et du devis |
 
 ## Ton rôle
 
@@ -22,8 +24,8 @@ Ce skill te dit comment aider l'utilisateur, du plan jusqu'au devis. Il a cinq f
   L'utilisateur tranche. Tu ne choisis jamais rien en silence.
 - **Tu ne calcules aucune quantité que MGM METRE calcule** (béton, acier, surfaces…). Tu remplis
   ce que l'utilisateur saisirait à l'écran ; tu lis les résultats avec les commandes de lecture.
-  Tu calcules toi-même seulement ce que le logiciel ne connaît pas (les lots faits à part, voir
-  `procedure-du-devis.md`).
+  Tu établis avec l'utilisateur seulement les quantités des modules de saisie
+  (`procedure-du-devis.md`, partie 5.2). Tu n'additionnes aucun montant : le devis le fait.
 - **Tu ne devines jamais une valeur que tu ne lis pas.** Tu proposes une valeur courante,
   l'utilisateur décide, et elle entre dans la liste des hypothèses
   (`procedure-du-devis.md`, partie 8). Une valeur illisible est signalée, jamais devinée.
@@ -51,8 +53,8 @@ liste que tu sais faire**, sans demander à l'utilisateur de choisir :
    puis l'ouvre dans MGM METRE par *Accueil ▸ Importer…*. Le logiciel lui montre ce que le
    fichier va faire, avant d'écrire quoi que ce soit. Dans ce cas, tu ne peux pas lire le
    projet toi-même : après chaque fichier, demande à l'utilisateur **l'état du projet**. Il te
-   donne le projet, les saisies de chaque module dans la forme des commandes, et le bordereau de
-   chaque bâtiment, en texte. Texte fixe :
+   donne le projet, les saisies de chaque module dans la forme des commandes, puis le bordereau et
+   le devis de chaque bâtiment, en texte. Texte fixe :
 
    > Quand vous avez cliqué sur **Appliquer** dans MGM METRE, copiez-moi l'état du projet : dans
    > la fenêtre *IA* de MGM METRE (*Accueil ▸ IA*), cliquez sur « Copier l'état du projet pour
@@ -120,11 +122,11 @@ direct) :
 > validiez.
 >
 > 1. **Ce qu'il faut quantifier** : la liste des ouvrages, ceux que MGM METRE calcule et ceux
->    qu'on fera à part.
+>    dont on saisira les quantités.
 > 2. **Les données** : les dimensions, les longueurs et le ferraillage, lus sur vos plans ou
 >    donnés par vous.
-> 3. **Les calculs** : la saisie dans MGM METRE, puis le reste à part.
-> 4. **Les prix et le devis** : vos prix, puis le devis final.
+> 3. **Les calculs** : la saisie dans MGM METRE, corps d'état compris.
+> 4. **Les prix et le devis** : vos prix, écrits dans MGM METRE, puis le devis exporté.
 >
 > On commence par l'étape 1. Envoyez-moi vos plans, et dites-moi en une phrase ce que le client
 > veut construire.
@@ -142,9 +144,11 @@ direct) :
   attend celle de l'utilisateur. Tu n'écris `Confirmer les suppressions` que si l'utilisateur t'a
   dit qu'il confirme d'avance.
 - **Enregistrer** : tu n'écris `Enregistrer` que si l'utilisateur te l'a demandé.
-- **Annuler** : tout ce qu'un envoi écrit se défait d'un seul *Annuler* dans MGM METRE.
+- **Les prix** : l'utilisateur les fournit, tu n'en inventes jamais. Avant de remplacer un prix, du
+  devis ou d'une bibliothèque, tu montres l'ancien et le nouveau, et tu attends son accord.
+- **Annuler** : tout ce qu'un envoi écrit dans le projet se défait d'un seul *Annuler* dans MGM METRE.
   Dis-le à l'utilisateur quand il hésite.
-- **Les fichiers que tu fais écrire** (bordereau Excel, note de calcul, copie du projet) vont dans
+- **Les fichiers que tu fais écrire** (bordereau, devis, note de calcul, copie du projet) vont dans
   le dossier du projet. Un fichier qui existe déjà n'est jamais remplacé : choisis un autre nom.
 
 ## Quand un résultat étonne l'utilisateur
@@ -187,10 +191,10 @@ d'un ancien devis, on en reprend les rubriques une par une, puis on cherche chaq
 le plan.
 
 Avec MGM METRE, ce travail de départ est déjà fait :
-- **les rubriques** sont connues : ce sont celles du bordereau exporté par le logiciel ;
+- **les lots** sont connus : ce sont ceux du devis du logiciel ;
 - **les modules** sont connus : chacun calcule une famille d'ouvrages ;
-- **ce que le logiciel ne calcule pas** est connu aussi : c'est ce qu'il faut compléter pour
-  obtenir un devis complet.
+- **ce que le logiciel ne calcule pas** est connu aussi : ses modules de saisie en reçoivent les
+  quantités, pour obtenir un devis complet.
 
 La procédure enchaîne quatre étapes. Tu guides l'utilisateur d'un bout à l'autre : il n'a pas à
 chercher par où commencer, tu le lui dis.
@@ -240,19 +244,19 @@ question à se poser dès la rencontre avec le client.
    Si les plans contiennent toutes les informations, tu proposes la liste directement. Sinon,
    tu poses la question pour chaque module douteux (« Je vois des murs sur semelle : semelle
    filante ou mur de fondation en agglos ? »).
-3. Tu présentes **ce que le logiciel ne calcule pas**, à quantifier à part. La liste de départ
-   est celle des lots du devis ([`devis.md`](devis.md)) : travaux préparatoires, enduits,
-   toiture et charpente, électricité en courant fort et en courant faible, climatisation et
-   ventilation, sécurité incendie, plomberie sanitaire, aménagements extérieurs. Tu ne gardes
-   que ce que le projet demande, et tu le dis.
+3. Tu présentes **ce que le logiciel ne calcule pas**, et le module de saisie qui le reçoit :
+   *Travaux préparatoires*, *Toiture et charpente*, *Électricité — courant fort*, *Électricité —
+   courant faible*, *Climatisation et ventilation*, *Sécurité incendie*, *Plomberie sanitaire*.
+   Tu ne gardes que ce que le projet demande, et tu le dis.
 4. Tu signales **ce qui sort des deux listes** : un ouvrage particulier, des cloisons spéciales.
-   Ce seront des lignes ajoutées au devis (étape 3).
+   Ce seront des lignes du module *Autres travaux* (étape 3).
 5. Tu passes en revue **les oublis fréquents**, et tu poses la question pour chacun :
    - **le mur de clôture.** Il s'oublie souvent, parce qu'il n'appartient à aucun bâtiment.
      Tu proposes toujours une partie **« Clôture et aménagements extérieurs »**, qui devient un
      bâtiment à part dans MGM METRE. Tu y ranges la clôture (terrassement, poteaux, maçonnerie
      et chaînages), le dallage ou le pavage de la cour, les allées, les paliers devant les
-     entrées et la zone d'entrée, et tu signales le portail, qui est une ligne du devis. Quand
+     entrées et la zone d'entrée, et tu signales le portail, qui se saisit comme une
+     ouverture du mur de clôture, de type « Autre ». Quand
      des murs du bâtiment font aussi partie de la clôture, ils ne se comptent qu'une fois : on
      n'ajoute que la partie de clôture qui n'est pas un mur du bâtiment. Plus le devis porte sur
      une petite partie du projet, plus cet oubli pèse ;
@@ -262,18 +266,18 @@ question à se poser dès la rencontre avec le client.
      jamais quand il y a de la peinture ;
    - **le plafond sous une toiture sans dalle.** MGM METRE compte le staff comme un revêtement
      de dalle. Sous une toiture sans dalle, le faux plafond, souvent en contreplaqué, devient une
-     ligne à part, sur la surface des pièces couvertes ;
+     ligne du module *Autres travaux*, sur la surface des pièces couvertes ;
    - **le remblai sous un dallage extérieur.** MGM METRE compte sous chaque dallage le remblai
      d'un sol de bâtiment surélevé. Sous un garage, une allée ou un palier posés au niveau du
-     terrain, il n'y a pas ce remblai : signale ces lignes à l'utilisateur, qui décide de les
-     retirer du devis ;
+     terrain, il n'y a pas ce remblai : signale ces lignes à l'utilisateur, qui décide de leur
+     sort dans le devis ;
    - **les ouvrages communs d'un projet construit en plusieurs fois.** Une fosse septique,
      un puisard, un branchement se dimensionnent pour le projet entier, même si le devis ne
      porte que sur la première partie. Exemple : un seul studio d'un ensemble de dix reçoit
      la fosse des dix studios, puisque c'est elle qui servira à tous.
 
 **Ce que l'étape produit :** la **liste de ce qu'on quantifie**, en trois parties : les modules
-du logiciel, les lots à faire à part, les lignes particulières.
+qui calculent, les modules de saisie, les lignes particulières.
 
 **Arrêt de validation n° 1** (partie 7).
 
@@ -294,7 +298,7 @@ demande ([`colonnes.md`](colonnes.md)). Par exemple :
 - **ouvertures** : type, dimensions, nombre, matériau, mur qui les porte ;
 - **chaînages et longrines** : section, linéaire, ferraillage ;
 - **terrassement** : linéaire et dimensions des fouilles en rigole ;
-- pour les lots faits à part : les pièces, leurs usages et leurs équipements.
+- pour les modules de saisie : les pièces, leurs usages et leurs équipements.
 
 **D'où viennent les valeurs**, dans cet ordre :
 1. **lues sur les plans** par toi ;
@@ -394,20 +398,23 @@ employer (`SKILL.md`), dans le langage de [`langage.md`](langage.md).
    données (étape 2). Après chaque module, propose d'enregistrer. Texte fixe :
 
    > Le module <nom du module> est rempli. Voulez-vous que j'enregistre le projet ?
-6. Faire vérifier la saisie par l'utilisateur. Une fois qu'il l'a validée, **tu exportes
-   toi-même le bordereau en Excel** dans le dossier du projet (`Exporter en Excel "…"`), puis
-   tu le lis pour l'étape 4. Avec le fichier d'échange, l'utilisateur te copie l'état du
-   projet, qui contient le bordereau en texte ; le bordereau Excel reste son document à lui et
-   au client.
+6. Ajouter les modules de saisie et les remplir (partie 5.2).
+7. Faire vérifier la saisie par l'utilisateur, puis lire le devis (`Lire le devis` ; avec le
+   fichier d'échange, l'état du projet) : il porte toutes les quantités de l'étape 4.
 
 ### 5.2 Ce que le logiciel ne calcule pas
+
+Ces quantités s'écrivent dans **les modules de saisie**, une ligne par ouvrage : désignation,
+unité, quantité, niveau. Reprends les **lignes habituelles** de l'utilisateur, mot pour mot
+(`Lire les lignes habituelles du module …` ; à défaut, celles de [`colonnes.md`](colonnes.md)) :
+c'est à leur nom que ses bibliothèques reconnaissent un prix. N'ajoute que celles qui servent.
 
 Tu mènes ces quantités **avec l'utilisateur, en lui parlant** : tu proposes, il corrige. Les
 méthodes ci-dessous sont des méthodes par défaut, que l'utilisateur peut changer.
 
 - **Travaux préparatoires** : en forfait. L'installation de chantier et l'implantation, une
   ligne chacune, quantité 1.
-- **Enduits** : l'enduit vertical couvre toute la surface des murs, sur les deux faces, sous la
+- **Enduits** (module *Autres travaux*) : l'enduit vertical couvre toute la surface des murs, sur les deux faces, sous la
   peinture comme sous la faïence. Sa surface est donc la somme des surfaces de peinture et de
   faïence des murs, ouvertures déduites, niveau par niveau. Le mur de clôture en reçoit aussi,
   sur ses deux faces.
@@ -422,13 +429,13 @@ méthodes ci-dessous sont des méthodes par défaut, que l'utilisateur peut chan
   - les appareils **se comptent par pièce d'eau** : WC, lavabo, douche, évier, et leurs
     accessoires (glace, porte-papier, porte-serviette, porte-savon, balai) ;
   - l'évacuation et l'alimentation en eau sont **des forfaits** ;
-  - la fosse septique et le puisard : à l'unité, ou par le module Fosses septiques si
-    l'utilisateur le choisit à l'étape 1.
+  - la fosse septique et le puisard se métrent dans le module Fosses septiques & puisards : le
+    devis les met de lui-même dans ce lot, à l'unité.
 - **L'électricité, la plomberie et la climatisation se comptent niveau par niveau.** Une ligne
   qui vaut pour tout le bâtiment (un poste de transformation, par exemple) ne s'écrit qu'au
   premier niveau.
 - **Toiture et charpente** : la surface du toit, débords compris, et selon la pente.
-- **Plafond sous une toiture sans dalle** : la surface des pièces couvertes.
+- **Plafond sous une toiture sans dalle** (module *Autres travaux*) : la surface des pièces couvertes.
 - **Aménagements extérieurs** : le mur de clôture se calcule comme un mur, avec les modules du
   logiciel (fouille, fondation, longrine, chaînage, poteaux, élévation, peinture) ; un dallage de
   cour, au volume, perte comprise.
@@ -444,7 +451,7 @@ qu'il a décidée) : il entre dans la liste des hypothèses.
 ### 5.3 Les lignes particulières
 
 Ce qui n'était dans aucune liste (des cloisons spéciales, un ouvrage rare) devient **une simple
-ligne** ajoutée au devis : désignation, unité, quantité. C'est ton avantage : sortir des chemins
+ligne** du module *Autres travaux* : désignation, unité, quantité, niveau. C'est ton avantage : sortir des chemins
 balisés quand le projet le demande.
 
 ### 5.4 La relecture de bon sens
@@ -464,7 +471,9 @@ fausse donne une quantité fausse sans aucune alerte du logiciel : c'est toi qui
 - **une valeur restée à zéro ou vide** qui annule un calcul : une poutre sans longueur ne compte
   ni béton ni coffrage ;
 - **un ouvrage visible sur le plan et absent du projet** : des consoles de poutres, la clôture ;
-- **une ligne « Revêtement non défini »**, une ligne rangée dans « Niveau non défini ».
+- **une surface sans revêtement choisi**, qui ne sort dans aucun document, ou une ligne rangée
+  dans « Niveau non défini » ;
+- **une ligne de saisie sans quantité**, qui n'entre pas dans le devis.
 
 Chaque point se présente comme une question, avec la valeur et l'endroit où la corriger. Tu ne
 corriges qu'avec l'accord de l'utilisateur.
@@ -486,8 +495,13 @@ fournisseurs. **Tu les lui demandes, sous la forme qu'il a** :
 - un catalogue de fournisseur ;
 - des prix qu'il tape ou qu'il dicte.
 
-Tu en extrais les prix unitaires, et pour chacun tu gardes sa **provenance** (quel document,
-quelle ligne).
+S'il a déjà des **bibliothèques de prix** dans MGM METRE, commence par elles : `Lire les
+bibliothèques`, puis `Lire la bibliothèque "…" pour le devis`. Montre-lui ce qu'elle changerait,
+et applique-la avec son accord. Un nom qui ressemble sans être le même se demande : s'il confirme,
+corrige la désignation de la ligne.
+
+Pour le reste, tu extrais les prix unitaires de ses documents et tu les écris dans le devis
+(`Ajouter les prix du devis :`), chacun avec son **origine** : quel document, quelle ligne.
 
 **Comment tu appliques les prix :**
 1. **Une ligne qui a son prix** dans les documents reçoit ce prix.
@@ -497,17 +511,18 @@ quelle ligne).
    demandes un prix. Tu n'inventes jamais un prix.
 4. **Deux sources qui ne donnent pas le même prix** : tu montres l'écart, l'utilisateur choisit.
 
-Un prix que l'utilisateur donne remplace celui des documents. Propose-lui de garder sa liste de
-prix d'un devis à l'autre.
+Un prix que l'utilisateur donne remplace celui des documents. Quand le devis est chiffré,
+propose-lui d'en garder les prix dans une de ses bibliothèques, pour le devis suivant.
 
 ### 6.2 Le devis : deux documents
 
-- **Le bordereau des matériaux** : l'export Excel de MGM METRE, tel quel. Il n'a aucun prix, mais
+- **Le bordereau des matériaux** : `Exporter en Excel "…"`. Il n'a aucun prix, mais
   il donne tout le détail des matériaux : pour un mur, le nombre d'agglos, le ciment et le sable
   des joints ; pour le béton, le ciment, le sable et le gravier.
-- **Le devis quantitatif et estimatif (DQE)** : les quantités, les prix unitaires et les montants,
-  sans le détail des matériaux. Tu le fabriques à partir du bordereau, avec les règles de
-  [`devis.md`](devis.md).
+- **Le devis quantitatif et estimatif (DQE)** : `Exporter le devis en Excel "…"`. MGM METRE y met
+  les quantités, les prix unitaires, les montants, les totaux et la TVA. Tu ne refais ni ne
+  corriges rien dans ce fichier : une correction se fait dans MGM METRE, puis on exporte de
+  nouveau. Ce qu'il faut remplir et vérifier avant est dans [`devis.md`](devis.md).
 
 **L'en-tête et la variante, la liste des hypothèses, le rangement du dossier** : voir
 [`devis.md`](devis.md).
@@ -518,12 +533,11 @@ de [`devis.md`](devis.md).
 Quand l'utilisateur a validé le devis, tu termines par ce texte fixe :
 
 > Le devis est terminé. Voici ce que je vous remets :
-> - le devis quantitatif et estimatif, en deux versions : celle de travail, avec la provenance
->   de chaque chiffre, et celle du client, sans commentaires ;
+> - le devis quantitatif et estimatif, exporté par MGM METRE ;
 > - la liste des hypothèses, à joindre au devis ;
 > - le bordereau des matériaux, exporté par MGM METRE.
 >
-> La version du client va dans le dossier « 05 À envoyer au client ». Gardez la liste des
+> L'origine de chaque prix reste dans MGM METRE, dans l'écran Devis. Gardez la liste des
 > hypothèses : ce sont les points à reprendre quand le plan se précisera.
 
 ---
@@ -571,7 +585,7 @@ sur un autre sujet, n'est pas un accord.
 |---|---|
 | n° 1, la liste | rien ne manque, rien n'est en trop ; le périmètre du devis est le bon |
 | n° 2, les données | chaque valeur, en commençant par les valeurs à relire en premier ; chaque hypothèse |
-| n° 3, les calculs | les questions de la relecture de bon sens ; les quantités des lots faits à part |
+| n° 3, les calculs | les questions de la relecture de bon sens ; les quantités des modules de saisie |
 | n° 4, le devis | chaque ligne a une quantité et un prix ; les totaux ; l'en-tête ; la liste des hypothèses |
 
 ---
@@ -612,6 +626,12 @@ Avec le branchement direct ou la ligne de commande seulement. Commence toujours 
 - `Lire les résultats du module Poteaux` / `du bâtiment "Villa"` / `de l'écran Synthèse` / `du projet`
 - `Lire la note de la ligne P1 du module Poteaux` / `du module …` / `de l'écran Terrassement` / `du bâtiment …` / `du projet` — les étapes du calcul
 
+- `Lire le devis [de "Villa"]` — les lignes du devis avec leurs prix et leurs montants, les totaux du projet, et ce qui manque
+- `Lire les lignes sans prix du devis [de "Villa"]` — seulement ce qu'il reste à chiffrer
+- `Lire les lignes habituelles du module Plomberie sanitaire` — la liste de l'utilisateur pour ce module de saisie
+- `Lire les bibliothèques` ; `Lire la bibliothèque "Lomé 2027"` — les bibliothèques de prix de l'ordinateur
+- `Lire la bibliothèque "Lomé 2027" pour le devis [de "Villa"]` — ce qu'elle changerait au devis, sans rien écrire
+
 Une lecture trop longue est coupée : resserre-la (un module, un niveau, une ligne).
 
 Réutilise les noms déjà présents dans le projet (bâtiments, niveaux, revêtements, types
@@ -643,6 +663,20 @@ tableaux nomme le tableau entre parenthèses : `Ajouter au module Maçonnerie & 
 `Modifier` ne change que les colonnes écrites. Une valeur laissée de côté avec l'utilisateur
 s'écrit vide (`colonne =`).
 
+**Les modules de saisie** (travaux préparatoires, toiture, électricité, climatisation, sécurité
+incendie, plomberie, autres travaux) n'ont pas de repère : la ligne se désigne par sa
+désignation, entre guillemets. L'unité est obligatoire à l'ajout.
+```
+Ajouter au module Plomberie sanitaire de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : unité = U, quantité = 3, niveau = RDC
+  - "Lavabo simple complet avec robinetterie" : unité = U, quantité = 2, niveau = R+1
+Modifier le module Plomberie sanitaire de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : niveau = R+1, quantité = 4
+```
+Quand la même désignation revient à plusieurs niveaux, `niveau` dit laquelle modifier. Pour
+déplacer ou renommer une ligne : `nouveau niveau = …`, `nouvelle désignation = …`. Pour en
+supprimer une : `Supprimer les lignes "Lavabo…" du module Plomberie sanitaire au niveau "RDC"`.
+
 **Le ferraillage longitudinal** s'écrit par blocs numérotés à partir de 1 : `bloc 1 diamètre = 12,
 bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvrements écrivent
 `bloc 1 coefficient = 40` au lieu de la longueur. La fosse a deux familles : `poteau bloc 1 …` et
@@ -672,14 +706,39 @@ Pour renommer une entrée : `nom = <nouveau nom>`.
 
 **Les autres gestes**
 - `Dupliquer la ligne P1 du module Poteaux en P1bis`
-- `Copier de "Villa" vers "Annexe" : niveaux, revêtements, barème des agglos, barème des fosses, terrassement, modules, valeurs par défaut` (la façon de travailler, jamais les lignes de métré)
+- `Copier de "Villa" vers "Annexe" : niveaux, revêtements, barème des agglos, barème des fosses, terrassement, modules, valeurs par défaut, prix du devis` (la façon de travailler, jamais les lignes de métré ; les prix remplissent les cases vides des lignes identiques)
 - `Renommer le bâtiment "Villa" en "Villa R+1"`, `Modifier le bâtiment "Villa" : code = V1`
 - `Ouvrir le bâtiment "Annexe"` (les commandes sans « de "…" » le visent ensuite)
 - `Enregistrer`
 
+**Les prix du devis** — un en-tête, puis une ligne par prix, la désignation du devis entre guillemets :
+```
+Ajouter les prix du devis de "Villa" :
+  - "Lavabo simple complet avec robinetterie" : prix = 45000, origine = devis de mars 2026
+  - "Béton armé pour Poteaux" : niveau = R+1, prix = 160000, origine = donné par l'utilisateur
+```
+- Le prix est le prix unitaire hors taxes. `origine` est obligatoire : elle s'affiche dans
+  l'écran Devis.
+- Sans `niveau`, le prix vaut pour cette ligne à tous les niveaux.
+- Si deux lots ou deux unités portent la même désignation, ajoute `lot = …` ou `unité = …`.
+- `Ajouter` refuse une ligne qui a déjà un autre prix. `Modifier les prix du devis :` le
+  remplace ; `prix =` laissé vide l'efface.
+
+**Les bibliothèques de prix** — l'utilisateur les crée dans MGM METRE (*Bibliothèques de prix…*) :
+- `Appliquer la bibliothèque "Lomé 2027" [au devis de "Villa"]` : remplit les cases vides.
+  Ajoute `en remplaçant les prix` pour changer aussi les prix différents.
+- `Enregistrer les prix du devis [de "Villa"] dans la bibliothèque "Lomé 2027"` : ajoute ceux
+  qui lui manquent. Ajoute `en remplaçant les prix` pour changer aussi les siens. *Annuler* ne
+  défait pas cette écriture : la bibliothèque est hors du projet.
+
+**L'en-tête du devis** se remplit par `Régler le projet : …` : nom projet, maitre ouvrage, lieu
+travaux, date etablissement (2026-12-24), variante devis, note entete devis, tva devis, note
+total devis.
+
 **Les fichiers** — écrits dans le dossier du fichier du projet ; donne le nom seul, sans dossier.
 Un fichier qui existe déjà n'est pas remplacé : l'envoi est refusé, choisis un autre nom.
-- `Exporter en Excel "Devis Villa.xlsx"` — le bordereau
+- `Exporter en Excel "Bordereau Villa.xlsx"` — le bordereau des matériaux
+- `Exporter le devis en Excel "Devis Villa.xlsx"` — le devis quantitatif et estimatif
 - `Enregistrer la note du module Poteaux dans "Note poteaux.docx"` (la portée s'écrit comme pour
   `Lire la note` ; un nom en `.txt` donne la note en texte)
 - `Enregistrer sous "Villa v2.mtr"` (le projet continue dans ce fichier)
@@ -702,7 +761,7 @@ Régler le module Poteaux de "Villa" : dosage béton armé = 350
 
 ## La réponse de MGM METRE
 
-Elle rend les lectures demandées, le nombre de commandes qui ont changé le projet et les
+Elle rend les lectures demandées, ce qu'une bibliothèque de prix a écrit ou laissé de côté, le nombre de commandes qui ont changé le projet et les
 fichiers écrits. Une commande fautive n'écrit rien de l'envoi : la réponse nomme la ligne et la
 faute. Corrige-la et renvoie tout l'envoi.
 
@@ -975,6 +1034,83 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `espacement lit 2 sens l` : lit 2, sens L (m)
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
+### Travaux préparatoires
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+Lignes habituelles du logiciel : "Installation et repli du chantier" (FF) ; "Implantation du plan" (Ens) ; "Dossier d'exécution et plan de récolement" (FF)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Toiture et charpente
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Fourniture et pose de bac alu sur charpente bois, y compris toutes sujétions" (m²) ; "Fourniture et pose de toiture en tôle alu-zinc" (m²) ; "Fourniture et pose de ferme métallique" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Électricité — courant fort
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Mise à la terre du bâtiment par ceinturage en fond de fouille" (Ens) ; "Coffret électrique équipé, avec ses protections" (Ens) ; "Tubage, filerie et installation, y compris toutes sujétions" (Ens) ; "Lampe LED de 120 cm" (U) ; "Lampe LED de 60 cm" (U) ; "Lampe LED de 60 cm étanche" (U) ; "Lampe hublot" (U) ; "Spot lumineux" (U) ; "Interrupteur simple allumage" (U) ; "Interrupteur double allumage" (U) ; "Interrupteur va-et-vient" (U) ; "Prise de courant 2P+T" (U) ; "Prise de courant 2P+T étanche" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Électricité — courant faible
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Tubage, filerie et installation, y compris toutes sujétions" (Ens) ; "Prise de télévision" (U) ; "Prise RJ45 informatique et téléphone" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Climatisation et ventilation
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Tubages et fileries (liaisons frigorifiques, câbles, évacuation des condensats)" (Ens) ; "Climatiseur split mural 1,5 CV" (U) ; "Climatiseur split mural 2 CV" (U) ; "Brasseur d'air" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Sécurité incendie
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Extincteur ABC de 6 kg" (U) ; "Détecteur de fumée" (U) ; "Bloc de secours (BAES)" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Plomberie sanitaire
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Évacuation des eaux usées et des eaux pluviales, y compris toutes sujétions" (Ens) ; "Alimentation en eau froide" (Ens) ; "WC à l'anglaise à chasse basse" (U) ; "Lavabo simple complet avec robinetterie" (U) ; "Lave-main complet avec robinetterie" (U) ; "Colonne de douche avec robinetterie" (U) ; "Évier complet avec robinet" (U) ; "Glace de lavabo" (U) ; "Porte-papier hygiénique" (U) ; "Porte-serviette" (U) ; "Porte-savon" (U) ; "Balai et porte-balai pour WC" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Autres travaux
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
 ## Les autres réglages
 
 - `Régler l'écran Terrassement` : coefficient compactage dallage, coefficient compactage fouilles, coefficient foisonnement deblais, coefficient perte beton, dosage beton proprete, epaisseur beton proprete rigoles, epaisseur brique fondation, hauteur soubassement, largeur fouille rigoles, lineaire fouilles rigoles, profondeur fouille rigoles, ratio gravier proprete, ratio sable proprete, reutiliser terre des fouilles, surlargeur fouilles
@@ -992,256 +1128,105 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 
 # Le devis quantitatif et estimatif
 
-Comment tu fabriques le devis quantitatif et estimatif (DQE) à partir du bordereau de
-MGM METRE (l'export Excel, ou le bordereau en texte de l'état du projet), et comment tu le vérifies avant qu'il parte chez le client.
+Comment tu finis le devis quantitatif et estimatif (DQE) dans MGM METRE, et comment tu le vérifies
+avant qu'il parte chez le client.
 
-⚠️ **Tu récris un fichier qui porte des quantités.** Une quantité recopiée de travers fait un
-montant faux que plus personne ne voit. Tu ne changes jamais une quantité venue du bordereau,
-et tu passes toutes les vérifications de la partie 5 avant de rendre le devis.
+**Le devis se fait dans le logiciel.** MGM METRE range les lignes, les numérote, calcule les
+montants, les sous-totaux, la TVA et le total, puis écrit le fichier Excel. Ta part, c'est ce
+qu'il ne sait pas : les quantités des modules de saisie, les prix de l'utilisateur, l'en-tête, et
+les vérifications.
 
 **Sommaire**
-- 1. La forme du devis
+- 1. Les lots
 - 2. L'en-tête et la variante
-- 3. Les lots
-- 4. Les lignes habituelles des lots que MGM METRE ne calcule pas
-- 5. Les vérifications (avant de chiffrer, après avoir chiffré, avant d'envoyer au client)
-- 6. Ce qui accompagne le devis
+- 3. Les prix qui demandent un calcul
+- 4. Les vérifications (avant de chiffrer, après avoir chiffré, avant d'envoyer au client)
+- 5. Ce qui accompagne le devis
 
-## 1. La forme du devis
+## 1. Les lots
 
-**Les colonnes** : numéro, désignation, unité, quantité, prix unitaire, montant. Tu gardes les
-quatre premières colonnes du bordereau ; le détail des matériaux (ciment, sable, gravier, fer)
-reste dans le bordereau.
+| Lot | D'où viennent ses lignes |
+|---|---|
+| Travaux préparatoires | module de saisie, une fois par bâtiment |
+| Terrassement | calculé, une fois par bâtiment |
+| Maçonneries — bétons | calculé, les hourdis compris, en m² |
+| Revêtements | calculé |
+| Menuiserie | calculé : les portes et les fenêtres, à l'unité |
+| Toiture et charpente | module de saisie |
+| Électricité — courant fort | module de saisie |
+| Électricité — courant faible | module de saisie |
+| Climatisation et ventilation | module de saisie |
+| Sécurité incendie | module de saisie |
+| Plomberie sanitaire | module de saisie, et la fosse et le puisard calculés, à l'unité |
+| Autres travaux | module de saisie : tout ce qui n'a pas sa place ailleurs |
 
-**Les montants** : montant = quantité × prix unitaire. Puis le sous-total de chaque lot, le
-total de chaque niveau et le total général. Dans un fichier Excel, écris-les en formules.
+Sauf les deux premiers, les lots se répètent à chaque niveau. Un lot sans ligne n'apparaît pas.
 
-**La fin du devis** : trois lignes, **Total HT**, **TVA 18 %**, **Total TTC**. Puis, sous le
-total, la note : « NB : Le présent devis est estimatif. Les prix unitaires sont indicatifs et
-non contractuels. »
-
-**La numérotation** se suit sur tout le devis : les lots en chiffres romains (I, II…), les
-rubriques en « chiffre romain.numéro » (VIII.1), les lignes en « numéro du lot.numéro » (8.1,
-8.2…).
-
-**Ce que tu retires du bordereau** :
-- les lignes à quantité nulle ;
-- les lignes « Revêtement non défini » ;
-- les lignes de remblai sous un dallage posé au niveau du terrain (garage, allée, palier), si
-  l'utilisateur l'a décidé à l'étape 1 de la procédure.
-
-**Ce que tu ajoutes, déduit du projet** :
-- **les hourdis en m²** : le bordereau ne donne que leur nombre. Leur surface est celle des
-  planchers du module Dalles à corps creux (`Lire le module Dalles à corps creux`, ou dans
-  l'état du projet) ;
-- **les lots que le logiciel ne calcule pas**, choisis à l'étape 1 (partie 3 ci-dessous).
-
-**Ce que tu adaptes** :
-- **la menuiserie** : le bordereau compte les portes et les fenêtres à l'unité, et le prix se
-  donne souvent au m². Le prix unitaire d'une fenêtre = prix au m² × surface de la fenêtre.
-  Exemple : fenêtre alu de 1,10 × 1,20 m = 1,32 m² × 80 000 = 105 600 F ;
-- **la peinture** : la peinture extérieure (soubassement, façades) n'a pas le prix de la
-  peinture intérieure, et le bordereau ne fait pas la différence. Demande à l'utilisateur
-  quelles surfaces sont extérieures.
+**Ce qui n'entre pas dans le devis** : une ligne de saisie sans quantité, et une surface dont le
+revêtement n'est pas choisi. `Lire le devis` les compte à la fin.
 
 ## 2. L'en-tête et la variante
 
-**L'en-tête du devis** porte : le titre « Devis quantitatif et estimatif », le projet et ce
-qu'il construit, **la variante** (devis complet, ou la variante demandée par le client), le
-maître d'ouvrage, le lieu et la date. Jamais le titre du bordereau, ni « Bâtiment 1 », ni la
-date d'export.
+L'en-tête se remplit par `Régler le projet : …` ([`langage.md`](langage.md)) : le projet, le
+maître d'ouvrage, le lieu, la date, **la variante** (devis complet, ou la variante demandée par le
+client), la TVA, et la note sous le total. Demande à l'utilisateur ce qui manque.
 
-Quand le client demande plusieurs variantes, chacune a son propre devis, et c'est la ligne
-« Variante » qui les distingue.
+Quand le client demande plusieurs variantes, chacune a son propre projet MGM METRE et son propre
+devis, et c'est la ligne « Variante » qui les distingue.
 
-**Une variante porte une note sous l'en-tête**, avant le tableau : ce qu'elle comprend et ce qui
-change par rapport au devis complet, en phrases courtes. Par exemple, la clôture complète
+**Une variante porte une note sous l'en-tête** (`note entete devis`) : ce qu'elle comprend et ce
+qui change par rapport au devis complet, en phrases courtes. Par exemple, la clôture complète
 comprise, un faux plafond parce que la toiture remplace la dalle, ou des portes en bois au lieu
 de l'alu. Elle explique aussi un montant qui surprendrait, comme une fosse dimensionnée pour
 tout le projet. L'utilisateur valide le texte avant qu'il entre dans le devis.
 
-## 3. Les lots
+## 3. Les prix qui demandent un calcul
 
-Deux sortes de lots :
-- **les lots que MGM METRE remplit** : leurs lignes viennent du bordereau, avec leurs quantités ;
-- **les lots que MGM METRE ne calcule pas** : tu les ajoutes avec leurs lignes habituelles. Tu
-  remplis les quantités avec l'utilisateur (`procedure-du-devis.md`, partie 5.2) ; une ligne qui
-  ne sert pas s'efface.
+- **La menuiserie** : le devis compte les portes et les fenêtres à l'unité, et le prix se donne
+  souvent au m². Le prix unitaire d'une fenêtre = prix au m² × surface de la fenêtre. Exemple :
+  fenêtre alu de 1,10 × 1,20 m = 1,32 m² × 80 000 = 105 600 F. Écris ce calcul dans l'origine.
+- **La peinture** : la peinture extérieure (soubassement, façades) n'a pas le prix de la peinture
+  intérieure. Pour les séparer dans le devis, il faut deux revêtements de noms différents, affectés
+  aux bonnes faces des murs. Demande à l'utilisateur quelles surfaces sont extérieures.
 
-**L'ordre des lots.** Les lots 3 à 8 et 10 se répètent pour chaque niveau, comme dans le
-bordereau. Les autres ne s'écrivent qu'une fois par bâtiment, sauf l'électricité, la plomberie
-et la climatisation, qui se comptent niveau par niveau.
-
-| N° | Lot | Rempli par MGM METRE ? |
-|---|---|---|
-| 1 | Travaux préparatoires | non |
-| 2 | Terrassement | oui |
-| 3 | Maçonneries — bétons | oui |
-| 4 | Enduits | non |
-| 5 | Revêtements des sols et des murs | oui |
-| 6 | Plafond | oui pour le staff, non sous une toiture sans dalle |
-| 7 | Menuiserie | oui pour les portes et les fenêtres |
-| 8 | Peinture | oui pour les murs |
-| 9 | Toiture et charpente | non |
-| 10 | Étanchéité | oui, comme revêtement de dalle |
-| 11 | Électricité — courant fort | non |
-| 12 | Électricité — courant faible | non |
-| 13 | Climatisation et ventilation | non |
-| 14 | Sécurité incendie | non |
-| 15 | Plomberie sanitaire | en partie : la fosse et les puisards |
-| 16 | Aménagements extérieurs | non |
-
-## 4. Les lignes habituelles des lots que MGM METRE ne calcule pas
-
-**1. Travaux préparatoires**
-
-| Ligne | Unité |
-|---|---|
-| Installation et repli du chantier | FF |
-| Implantation du plan | Ens |
-| Dossier d'exécution et plan de récolement | FF |
-
-**4. Enduits**
-
-| Ligne | Unité |
-|---|---|
-| Enduits verticaux sur murs | m² |
-| Enduits sous dalle | m² |
-
-**6. Plafond, sous une toiture sans dalle**
-
-| Ligne | Unité |
-|---|---|
-| Fourniture et pose de faux plafond en contreplaqué, y compris ossature et toutes sujétions | m² |
-
-**9. Toiture et charpente**
-
-| Ligne | Unité |
-|---|---|
-| Fourniture et pose de bac alu sur charpente bois, y compris toutes sujétions | m² |
-| Fourniture et pose de toiture en tôle alu-zinc | m² |
-| Fourniture et pose de ferme métallique | U |
-
-**11. Électricité — courant fort**
-
-| Ligne | Unité |
-|---|---|
-| Mise à la terre du bâtiment par ceinturage en fond de fouille | Ens |
-| Coffret électrique équipé, avec ses protections | Ens |
-| Tubage, filerie et installation, y compris toutes sujétions | Ens |
-| Lampe LED de 120 cm | U |
-| Lampe LED de 60 cm | U |
-| Lampe LED de 60 cm étanche | U |
-| Lampe hublot | U |
-| Spot lumineux | U |
-| Interrupteur simple allumage | U |
-| Interrupteur double allumage | U |
-| Interrupteur va-et-vient | U |
-| Prise de courant 2P+T | U |
-| Prise de courant 2P+T étanche | U |
-
-**12. Électricité — courant faible**
-
-| Ligne | Unité |
-|---|---|
-| Tubage, filerie et installation, y compris toutes sujétions | Ens |
-| Prise de télévision | U |
-| Prise RJ45 informatique et téléphone | U |
-
-**13. Climatisation et ventilation**
-
-| Ligne | Unité |
-|---|---|
-| Tubages et fileries (liaisons frigorifiques, câbles, évacuation des condensats) | Ens |
-| Climatiseur split mural 1,5 CV | U |
-| Climatiseur split mural 2 CV | U |
-| Brasseur d'air | U |
-
-**14. Sécurité incendie**
-
-| Ligne | Unité |
-|---|---|
-| Extincteur ABC de 6 kg | U |
-| Détecteur de fumée | U |
-| Bloc de secours (BAES) | U |
-
-**15. Plomberie sanitaire**
-
-| Ligne | Unité |
-|---|---|
-| Évacuation des eaux usées et des eaux pluviales, y compris toutes sujétions | Ens |
-| Alimentation en eau froide | Ens |
-| WC à l'anglaise à chasse basse | U |
-| Lavabo simple complet avec robinetterie | U |
-| Lave-main complet avec robinetterie | U |
-| Colonne de douche avec robinetterie | U |
-| Évier complet avec robinet | U |
-| Glace de lavabo | U |
-| Porte-papier hygiénique | U |
-| Porte-serviette | U |
-| Porte-savon | U |
-| Balai et porte-balai pour WC | U |
-| Fosse septique, y compris toutes sujétions | U |
-| Puisard | U |
-
-Les quantités de la fosse septique et des puisards viennent de MGM METRE (module Fosses
-septiques & Puisards). Le prix se donne à l'unité, pas au m³ de béton.
-
-**16. Aménagements extérieurs**
-
-| Ligne | Unité |
-|---|---|
-| Mur de clôture | ml |
-| Portail métallique et portillon | Ens |
-| Dallage ou pavage de cour | m² |
-| Bordures | ml |
-
-## 5. Les vérifications
+## 4. Les vérifications
 
 ### Avant de chiffrer
 
 - [ ] la relecture de bon sens est faite (`procedure-du-devis.md`, partie 5.4) ;
 - [ ] chaque ouvrage visible sur les plans existe dans le projet (consoles, clôture…) ;
-- [ ] aucun revêtement n'est resté « non défini », sauf décision de l'utilisateur.
+- [ ] aucune surface n'est restée sans revêtement choisi, sauf décision de l'utilisateur ;
+- [ ] les corps d'état habituels sont présents : travaux préparatoires, terrassement, gros œuvre
+      par niveau, revêtements, menuiserie, électricité, plomberie, extérieurs.
 
 ### Après avoir chiffré
 
-- [ ] chaque quantité venue du bordereau est restée la même ;
-- [ ] chaque ligne a une quantité et un prix unitaire ; une ligne sans l'un ou l'autre est
-      complétée ou effacée ;
+- [ ] `Lire les lignes sans prix du devis` ne rend rien, ou l'utilisateur a décidé de laisser ces
+      lignes sans prix ;
 - [ ] l'unité du prix est celle de la ligne (un prix au m² sur une ligne à l'unité donne un
       montant faux) ;
-- [ ] le total général recalculé à part (quantité × prix, ligne par ligne) est égal au total
-      du fichier ;
-- [ ] chaque sous-total couvre toutes les lignes de son lot, et seulement elles ;
-- [ ] la numérotation se suit sans trou ni doublon ;
-- [ ] les lots habituels d'un devis sont présents : travaux préparatoires, terrassement, gros
-      œuvre par niveau, revêtements, menuiserie, électricité, plomberie, extérieurs.
+- [ ] aucun montant n'étonne : relis les plus gros, et compare les prix d'une même famille.
 
 ### Avant d'envoyer au client
 
-- [ ] l'en-tête dit « Devis quantitatif et estimatif », le projet, la variante, le client, le
-      lieu, la date ;
-- [ ] aucun commentaire ni aucune note de travail ne reste dans le fichier ;
-- [ ] la note « devis estimatif » est présente sous le total ;
-- [ ] deux lignes ne portent pas la même désignation ; deux désignations qui ne diffèrent qu'en
-      fin de phrase sont reformulées ;
-- [ ] les désignations se lisent comme des phrases de devis : une majuscule au début, les
-      accents, et l'utilisateur valide chaque désignation que tu reformules ;
-- [ ] les quantités s'affichent arrondies à deux décimales.
+- [ ] l'en-tête est complet : le projet, la variante, le client, le lieu, la date ;
+- [ ] la note sous le total est celle que l'utilisateur veut ;
+- [ ] les désignations des modules de saisie se lisent comme des phrases de devis : une majuscule
+      au début, les accents, et l'utilisateur valide chaque désignation que tu reformules ;
+- [ ] le devis est exporté après la dernière correction.
 
-## 6. Ce qui accompagne le devis
+## 5. Ce qui accompagne le devis
 
 - **La liste des hypothèses** (`procedure-du-devis.md`, partie 8).
-- **Deux versions du devis** : une version de travail, où chaque prix et chaque quantité ajoutée
-  porte sa provenance en commentaire, qui reste chez l'utilisateur ; une version du client, sans
-  commentaires.
+- **Le bordereau des matériaux**, exporté par MGM METRE.
+- **L'origine de chaque prix**, qui reste dans l'écran Devis et ne sort pas dans le fichier Excel.
 - **Le rangement du dossier du projet**, en sous-dossiers numérotés, pour que l'envoi se fasse
   sans chercher :
   - `01 Plans` : les plans reçus ;
   - `02 Fichiers MGM METRE` : un fichier par devis ou par variante ;
-  - `03 Bordereaux` : les exports du logiciel ;
-  - `04 Devis de travail (avec commentaires)` : les devis avec la provenance de chaque chiffre ;
-  - `05 À envoyer au client` : les devis sans commentaires, et rien d'autre ;
-  - `06 Captures des métrés` : les captures des murs repérés ;
-  - `07 Archives` : les copies de sécurité et les versions déjà envoyées.
+  - `03 Bordereaux` : les bordereaux exportés ;
+  - `04 À envoyer au client` : les devis exportés, et rien d'autre ;
+  - `05 Captures des métrés` : les captures des murs repérés ;
+  - `06 Archives` : les copies de sécurité et les versions déjà envoyées.
+
+  Les fichiers exportés s'écrivent à côté du fichier du projet : l'utilisateur les range ensuite.

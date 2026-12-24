@@ -266,6 +266,83 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `espacement lit 2 sens l` : lit 2, sens L (m)
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
+### Travaux préparatoires
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+Lignes habituelles du logiciel : "Installation et repli du chantier" (FF) ; "Implantation du plan" (Ens) ; "Dossier d'exécution et plan de récolement" (FF)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Toiture et charpente
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Fourniture et pose de bac alu sur charpente bois, y compris toutes sujétions" (m²) ; "Fourniture et pose de toiture en tôle alu-zinc" (m²) ; "Fourniture et pose de ferme métallique" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Électricité — courant fort
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Mise à la terre du bâtiment par ceinturage en fond de fouille" (Ens) ; "Coffret électrique équipé, avec ses protections" (Ens) ; "Tubage, filerie et installation, y compris toutes sujétions" (Ens) ; "Lampe LED de 120 cm" (U) ; "Lampe LED de 60 cm" (U) ; "Lampe LED de 60 cm étanche" (U) ; "Lampe hublot" (U) ; "Spot lumineux" (U) ; "Interrupteur simple allumage" (U) ; "Interrupteur double allumage" (U) ; "Interrupteur va-et-vient" (U) ; "Prise de courant 2P+T" (U) ; "Prise de courant 2P+T étanche" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Électricité — courant faible
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Tubage, filerie et installation, y compris toutes sujétions" (Ens) ; "Prise de télévision" (U) ; "Prise RJ45 informatique et téléphone" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Climatisation et ventilation
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Tubages et fileries (liaisons frigorifiques, câbles, évacuation des condensats)" (Ens) ; "Climatiseur split mural 1,5 CV" (U) ; "Climatiseur split mural 2 CV" (U) ; "Brasseur d'air" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Sécurité incendie
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Extincteur ABC de 6 kg" (U) ; "Détecteur de fumée" (U) ; "Bloc de secours (BAES)" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Plomberie sanitaire
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Lignes habituelles du logiciel : "Évacuation des eaux usées et des eaux pluviales, y compris toutes sujétions" (Ens) ; "Alimentation en eau froide" (Ens) ; "WC à l'anglaise à chasse basse" (U) ; "Lavabo simple complet avec robinetterie" (U) ; "Lave-main complet avec robinetterie" (U) ; "Colonne de douche avec robinetterie" (U) ; "Évier complet avec robinet" (U) ; "Glace de lavabo" (U) ; "Porte-papier hygiénique" (U) ; "Porte-serviette" (U) ; "Porte-savon" (U) ; "Balai et porte-balai pour WC" (U)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
+### Autres travaux
+- `unité` : unité de la quantité, obligatoire à l'ajout (U, m², ml, Ens, FF…)
+- `quantité` : quantité ; sans elle, la ligne n'entre pas dans le devis
+- `niveau` : nom d'un niveau du bâtiment
+- `observations` : remarque libre
+- `nouvelle désignation` : corrige la désignation d'une ligne (avec Modifier)
+- `nouveau niveau` : déplace la ligne à un autre niveau (avec Modifier)
+Une ligne se désigne par sa désignation, entre guillemets. Ce module n'a ni calcul ni réglage.
+
 ## Les autres réglages
 
 - `Régler l'écran Terrassement` : coefficient compactage dallage, coefficient compactage fouilles, coefficient foisonnement deblais, coefficient perte beton, dosage beton proprete, epaisseur beton proprete rigoles, epaisseur brique fondation, hauteur soubassement, largeur fouille rigoles, lineaire fouilles rigoles, profondeur fouille rigoles, ratio gravier proprete, ratio sable proprete, reutiliser terre des fouilles, surlargeur fouilles
