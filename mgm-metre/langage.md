@@ -69,6 +69,16 @@ bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvre
 `bloc 1 coefficient = 40` au lieu de la longueur. La fosse a deux familles : `poteau bloc 1 …` et
 `chaînage bloc 1 …`. Un bloc qui manque est ajouté.
 
+**Les revêtements** s'écrivent par couches numérotées à partir de 1, face par face. Sur un mur ou
+un voile, chaque couche a ses deux hauteurs depuis le bas, et **« à » est toujours à écrire** :
+sans elle, la couche compte zéro. Un mur de 3 m enduit, puis carrelé jusqu'à 2 m et peint
+au-dessus : `face 1 couche 1 = Enduit ciment, face 1 couche 1 de = 0, face 1 couche 1 à = 3,
+face 1 couche 2 = Carrelage, face 1 couche 2 de = 0, face 1 couche 2 à = 2, face 1 couche 3 =
+Peinture, face 1 couche 3 de = 2, face 1 couche 3 à = 3`. Sur une dalle, un sol, un escalier ou une
+fosse, une couche couvre toute la face et n'a pas de hauteur : `face inférieure couche 1 = Enduit
+ciment, face inférieure couche 2 = Peinture`. Une couche qui manque est ajoutée. Le nombre de
+couches se règle aussi : `Régler le module Voiles : nombre de couches face 1 = 3`.
+
 **Supprimer**
 - `Supprimer les lignes P2, P3 du module Poteaux`
 - `Supprimer le module Poteaux de "Villa"`, `Supprimer le niveau "R+1"`, `Supprimer le bâtiment "Annexe"`

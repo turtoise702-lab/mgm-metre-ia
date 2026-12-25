@@ -91,9 +91,9 @@ question à se poser dès la rencontre avec le client.
      n'ajoute que la partie de clôture qui n'est pas un mur du bâtiment. Plus le devis porte sur
      une petite partie du projet, plus cet oubli pèse ;
    - **l'enduit sous la peinture.** Une peinture ne se pose jamais sur le mur nu : toute
-     surface peinte reçoit d'abord un enduit. Quand le devis porte une ligne de peinture, il
-     porte aussi une ligne d'enduit sur les mêmes murs. Le lot des enduits ne s'écarte donc
-     jamais quand il y a de la peinture ;
+     surface peinte reçoit d'abord un enduit. Il se saisit **sur l'ouvrage**, comme une couche de
+     revêtement, sous la peinture ou sous la faïence : MGM METRE calcule alors sa surface. Si
+     l'utilisateur a prévu une peinture sans enduit, demande-lui s'il l'a oublié ;
    - **le plafond sous une toiture sans dalle.** MGM METRE compte le staff comme un revêtement
      de dalle. Sous une toiture sans dalle, le faux plafond, souvent en contreplaqué, devient une
      ligne du module *Autres travaux*, sur la surface des pièces couvertes ;
@@ -244,10 +244,9 @@ méthodes ci-dessous sont des méthodes par défaut, que l'utilisateur peut chan
 
 - **Travaux préparatoires** : en forfait. L'installation de chantier et l'implantation, une
   ligne chacune, quantité 1.
-- **Enduits** (module *Autres travaux*) : l'enduit vertical couvre toute la surface des murs, sur les deux faces, sous la
-  peinture comme sous la faïence. Sa surface est donc la somme des surfaces de peinture et de
-  faïence des murs, ouvertures déduites, niveau par niveau. Le mur de clôture en reçoit aussi,
-  sur ses deux faces.
+- **Enduits** : rien à compter ici. L'enduit est une couche de revêtement des murs, des voiles et
+  des dalles, posée à l'étape des données de calcul. Seul l'enduit d'un ouvrage que MGM METRE ne
+  calcule pas devient une ligne du module *Autres travaux*.
 - **Électricité, courant fort** :
   - les points lumineux, les interrupteurs et les prises **se comptent pièce par pièce** sur le
     plan d'aménagement : par exemple une réglette par chambre, une lampe étanche par salle

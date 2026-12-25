@@ -261,9 +261,9 @@ question à se poser dès la rencontre avec le client.
      n'ajoute que la partie de clôture qui n'est pas un mur du bâtiment. Plus le devis porte sur
      une petite partie du projet, plus cet oubli pèse ;
    - **l'enduit sous la peinture.** Une peinture ne se pose jamais sur le mur nu : toute
-     surface peinte reçoit d'abord un enduit. Quand le devis porte une ligne de peinture, il
-     porte aussi une ligne d'enduit sur les mêmes murs. Le lot des enduits ne s'écarte donc
-     jamais quand il y a de la peinture ;
+     surface peinte reçoit d'abord un enduit. Il se saisit **sur l'ouvrage**, comme une couche de
+     revêtement, sous la peinture ou sous la faïence : MGM METRE calcule alors sa surface. Si
+     l'utilisateur a prévu une peinture sans enduit, demande-lui s'il l'a oublié ;
    - **le plafond sous une toiture sans dalle.** MGM METRE compte le staff comme un revêtement
      de dalle. Sous une toiture sans dalle, le faux plafond, souvent en contreplaqué, devient une
      ligne du module *Autres travaux*, sur la surface des pièces couvertes ;
@@ -414,10 +414,9 @@ méthodes ci-dessous sont des méthodes par défaut, que l'utilisateur peut chan
 
 - **Travaux préparatoires** : en forfait. L'installation de chantier et l'implantation, une
   ligne chacune, quantité 1.
-- **Enduits** (module *Autres travaux*) : l'enduit vertical couvre toute la surface des murs, sur les deux faces, sous la
-  peinture comme sous la faïence. Sa surface est donc la somme des surfaces de peinture et de
-  faïence des murs, ouvertures déduites, niveau par niveau. Le mur de clôture en reçoit aussi,
-  sur ses deux faces.
+- **Enduits** : rien à compter ici. L'enduit est une couche de revêtement des murs, des voiles et
+  des dalles, posée à l'étape des données de calcul. Seul l'enduit d'un ouvrage que MGM METRE ne
+  calcule pas devient une ligne du module *Autres travaux*.
 - **Électricité, courant fort** :
   - les points lumineux, les interrupteurs et les prises **se comptent pièce par pièce** sur le
     plan d'aménagement : par exemple une réglette par chambre, une lampe étanche par salle
@@ -682,6 +681,16 @@ bloc 1 nombre = 4, bloc 1 longueur = 3.5`. Les modules qui comptent les recouvre
 `bloc 1 coefficient = 40` au lieu de la longueur. La fosse a deux familles : `poteau bloc 1 …` et
 `chaînage bloc 1 …`. Un bloc qui manque est ajouté.
 
+**Les revêtements** s'écrivent par couches numérotées à partir de 1, face par face. Sur un mur ou
+un voile, chaque couche a ses deux hauteurs depuis le bas, et **« à » est toujours à écrire** :
+sans elle, la couche compte zéro. Un mur de 3 m enduit, puis carrelé jusqu'à 2 m et peint
+au-dessus : `face 1 couche 1 = Enduit ciment, face 1 couche 1 de = 0, face 1 couche 1 à = 3,
+face 1 couche 2 = Carrelage, face 1 couche 2 de = 0, face 1 couche 2 à = 2, face 1 couche 3 =
+Peinture, face 1 couche 3 de = 2, face 1 couche 3 à = 3`. Sur une dalle, un sol, un escalier ou une
+fosse, une couche couvre toute la face et n'a pas de hauteur : `face inférieure couche 1 = Enduit
+ciment, face inférieure couche 2 = Peinture`. Une couche qui manque est ajoutée. Le nombre de
+couches se règle aussi : `Régler le module Voiles : nombre de couches face 1 = 3`.
+
 **Supprimer**
 - `Supprimer les lignes P2, P3 du module Poteaux`
 - `Supprimer le module Poteaux de "Villa"`, `Supprimer le niveau "R+1"`, `Supprimer le bâtiment "Annexe"`
@@ -806,39 +815,36 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `longueur` : longueur (m)
 - `largeur` : largeur (m)
 - `épaisseur` : épaisseur (m)
-- `revêtement` : revêtement de sol — nom d'un revêtement du bâtiment
 - `diamètre sens b` : quadrillage, barres parallèles à b (entier, mm)
 - `espacement sens b` : quadrillage, espacement sens b (m)
 - `diamètre sens l` : quadrillage, barres parallèles à L (entier, mm)
 - `espacement sens l` : quadrillage, espacement sens L (m)
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
+- revêtement : `sol couche N` — nom d'un revêtement du bâtiment
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, coffré (oui ou non), dosage beton dallage, longueur barre commerciale, ratio gravier, ratio sable
 
 ### Dalles pleines
 - `longueur` : longueur (m)
 - `largeur` : largeur (m)
 - `épaisseur` : épaisseur (m)
-- `revêtement supérieur` : revêtement du dessus — nom d'un revêtement du bâtiment
-- `revêtement inférieur` : revêtement du dessous — nom d'un revêtement du bâtiment
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
 - ferraillage : `bloc N diamètre` (mm), `bloc N nombre`, `bloc N longueur` (longueur d'une barre, m)
+- revêtement : `face supérieure couche N` — nom d'un revêtement du bâtiment
+- revêtement : `face inférieure couche N` — nom d'un revêtement du bâtiment
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
 ### Voiles
 - `longueur` : longueur (m)
 - `hauteur` : hauteur (m)
 - `épaisseur` : épaisseur (m)
-- `revêtement extérieur 1` : 1re couche, face extérieure — nom d'un revêtement du bâtiment
-- `hauteur revêtement extérieur 1` : hauteur de la 1re couche extérieure (m)
-- `revêtement extérieur 2` : 2e couche, face extérieure — nom d'un revêtement du bâtiment
-- `revêtement intérieur 1` : 1re couche, face intérieure — nom d'un revêtement du bâtiment
-- `hauteur revêtement intérieur 1` : hauteur de la 1re couche intérieure (m)
-- `revêtement intérieur 2` : 2e couche, face intérieure — nom d'un revêtement du bâtiment
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
 - ferraillage : `bloc N diamètre` (mm), `bloc N nombre`, `bloc N longueur` (longueur d'une barre, m)
+- revêtement : `face 1 couche N` — nom d'un revêtement du bâtiment ; `face 1 couche N de` et `face 1 couche N à` : ses deux hauteurs depuis le bas (m)
+- revêtement : `face 2 couche N` — nom d'un revêtement du bâtiment ; `face 2 couche N de` et `face 2 couche N à` : ses deux hauteurs depuis le bas (m)
+  Une couche sans hauteur `à` compte zéro : écris toujours `à`.
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
 ### Dalles à corps creux
@@ -855,11 +861,11 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `espacement table sens h` : treillis de la table, espacement sens h (m)
 - `diamètre table sens l` : treillis de la table, sens L (entier, mm)
 - `espacement table sens l` : treillis de la table, espacement sens L (m)
-- `revêtement supérieur` : revêtement du dessus — nom d'un revêtement du bâtiment
-- `revêtement inférieur` : revêtement du dessous — nom d'un revêtement du bâtiment
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
 - ferraillage : `bloc N diamètre` (mm), `bloc N nombre`, `bloc N coefficient` (recouvrement, en nombre de diamètres)
+- revêtement : `face supérieure couche N` — nom d'un revêtement du bâtiment
+- revêtement : `face inférieure couche N` — nom d'un revêtement du bâtiment
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte cadre, coefficient perte coffrage, coefficient perte hourdis, dosage beton arme, hourdis par kg ciment, longueur barre commerciale, nervures prefabriquees (oui ou non), ratio gravier, ratio sable, rendement hourdis, volume sable par kg ciment hourdis
 
 ### Fosses septiques & puisards
@@ -906,8 +912,6 @@ Tableau (Fosses) :
 - `dalle bloc 4 diamètre` : dalle, lit 2 sens 2 (entier, mm)
 - `dalle bloc 4 espacement` : (m)
 - `type d'agglo` : nom d'un type d'agglo du barème
-- `enduit intérieur` : revêtement des parois intérieures — nom d'un revêtement du bâtiment
-- `enduit extérieur` : revêtement des parois extérieures — nom d'un revêtement du bâtiment
 - `dn100` : tuyau DN100 (mètres linéaires)
 - `dn125` : tuyau DN125 (mètres linéaires)
 - `trappes` : nombre de trappes de visite (entier)
@@ -918,6 +922,8 @@ Tableau (Fosses) :
 - `niveau` : nom d'un niveau du bâtiment
 - ferraillage : `poteau bloc N diamètre` (mm), `poteau bloc N nombre`, `poteau bloc N coefficient` (recouvrement, en nombre de diamètres)
 - ferraillage : `chaînage bloc N diamètre` (mm), `chaînage bloc N nombre`, `chaînage bloc N coefficient` (recouvrement, en nombre de diamètres)
+- revêtement : `parois intérieures couche N` — nom d'un revêtement du bâtiment
+- revêtement : `parois extérieures couche N` — nom d'un revêtement du bâtiment
 Tableau (Puisards) :
 - `diamètre intérieur` : (m)
 - `hauteur totale` : (m)
@@ -943,13 +949,10 @@ Tableau (Murs) :
 - `type d'agglo` : nom d'un type d'agglo du barème
 - `longueur` : longueur (m)
 - `hauteur` : hauteur (m)
-- `revêtement extérieur 1` : 1re couche, face extérieure — nom d'un revêtement du bâtiment
-- `hauteur revêtement extérieur 1` : hauteur de la 1re couche extérieure (m)
-- `revêtement extérieur 2` : 2e couche, face extérieure — nom d'un revêtement du bâtiment
-- `revêtement intérieur 1` : 1re couche, face intérieure — nom d'un revêtement du bâtiment
-- `hauteur revêtement intérieur 1` : hauteur de la 1re couche intérieure (m)
-- `revêtement intérieur 2` : 2e couche, face intérieure — nom d'un revêtement du bâtiment
 - `niveau` : nom d'un niveau du bâtiment
+- revêtement : `face 1 couche N` — nom d'un revêtement du bâtiment ; `face 1 couche N de` et `face 1 couche N à` : ses deux hauteurs depuis le bas (m)
+- revêtement : `face 2 couche N` — nom d'un revêtement du bâtiment ; `face 2 couche N de` et `face 2 couche N à` : ses deux hauteurs depuis le bas (m)
+  Une couche sans hauteur `à` compte zéro : écris toujours `à`.
 Tableau (Ouvertures) :
 - `mur` : référence du mur qui porte l'ouverture (le niveau vient du mur)
 - `type` : Porte, Fenêtre, Baie vitrée, Autre ou Ouverture libre — Porte | Fenêtre | Baie vitrée | Autre | Ouverture libre
@@ -1002,12 +1005,12 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `épaisseur` : épaisseur de la paillasse ou du palier (m)
 - `longueur palier` : Palier seulement (m)
 - `largeur palier` : Palier seulement (m)
-- `revêtement marches` : revêtement des marches — nom d'un revêtement du bâtiment
-- `revêtement palier` : revêtement du palier — nom d'un revêtement du bâtiment
-- `revêtement sous-face` : revêtement de la sous-face — nom d'un revêtement du bâtiment
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
 - ferraillage : `bloc N diamètre` (mm), `bloc N nombre`, `bloc N longueur` (longueur d'une barre, m)
+- revêtement : `marches couche N` — nom d'un revêtement du bâtiment
+- revêtement : `palier couche N` — nom d'un revêtement du bâtiment
+- revêtement : `sous-face couche N` — nom d'un revêtement du bâtiment
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
 ### Escaliers — Ferraillage manuel
@@ -1019,9 +1022,6 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `épaisseur` : épaisseur de la paillasse ou du palier (m)
 - `longueur palier` : Palier seulement (m)
 - `largeur palier` : Palier seulement (m)
-- `revêtement marches` : revêtement des marches — nom d'un revêtement du bâtiment
-- `revêtement palier` : revêtement du palier — nom d'un revêtement du bâtiment
-- `revêtement sous-face` : revêtement de la sous-face — nom d'un revêtement du bâtiment
 - `nombre` : nombre d'ouvrages identiques (entier)
 - `niveau` : nom d'un niveau du bâtiment
 - `diamètre lit 1 sens b` : lit 1, sens b (entier, mm)
@@ -1032,6 +1032,9 @@ Réglages : coefficient perte acier, coefficient perte beton, coefficient perte 
 - `espacement lit 2 sens b` : lit 2, sens b (m)
 - `diamètre lit 2 sens l` : lit 2, sens L (entier, mm)
 - `espacement lit 2 sens l` : lit 2, sens L (m)
+- revêtement : `marches couche N` — nom d'un revêtement du bâtiment
+- revêtement : `palier couche N` — nom d'un revêtement du bâtiment
+- revêtement : `sous-face couche N` — nom d'un revêtement du bâtiment
 Réglages : coefficient perte acier, coefficient perte beton, coefficient perte coffrage, dosage beton arme, longueur barre commerciale, ratio gravier, ratio sable
 
 ### Travaux préparatoires
